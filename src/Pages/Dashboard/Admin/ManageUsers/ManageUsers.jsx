@@ -1,11 +1,49 @@
-import React from 'react';
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+import ManageUsersTable from "./../../../ManageUsersTable/ManageUsersTable";
 
 const ManageUsers = () => {
-    return (
-        <div>
-            ManageUsers
-        </div>
-    );
+  const [allUsers, setAllUsers] = useState([]);
+  useEffect(() => {
+    // if (user?.email) {
+    axios
+      .get("http://localhost:3000/user-data")
+      .then((response) => {
+        setAllUsers(response.data || []);
+        console.log(response);
+      })
+      .catch((error) => {
+        console.error("Error fetching event data:", error);
+        setAllUsers([]);
+      });
+    // }
+  }, [axios]);
+  return (
+    <div>
+      <div className="overflow-x-auto">
+        <table className="table">
+          {/* head */}
+          <thead>
+            <tr>
+              <th></th>
+              <th>User Name</th>
+              <th>User Email</th>
+              <th>Subscription Status</th>
+              <th>Make Admin</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allUsers.map((allUser) => (
+              <ManageUsersTable
+                key={allUser._id}
+                allUser={allUser}
+              ></ManageUsersTable>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
 };
 
 export default ManageUsers;
