@@ -1,11 +1,16 @@
 import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import './CheckOutForm.css'
+import { useState } from "react";
 
 const CheckOutForm = () => {
   const stripe = useStripe();
   const elements = useElements();
+  const [cardError, setCardError] = useState(null)
+  const [processing, setProcessing] = useState(false)
+
 
   const handleSubmit = async (event) => {
+    setProcessing(true)
     // Block native form submission.
     event.preventDefault();
 
@@ -32,6 +37,7 @@ const CheckOutForm = () => {
 
     if (error) {
       console.log("[error]", error);
+      setCardError(error.message)
     } else {
       console.log("[PaymentMethod]", paymentMethod);
     }
@@ -55,9 +61,12 @@ const CheckOutForm = () => {
           },
         }}
       />
+      {
+        cardError &&<p className="text-red-500 py-2">{cardError}</p>
+      }
       <button
         type="submit"
-        disabled={!stripe}
+        disabled={!stripe || processing}
         className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-full font-semibold transition mt-1"
       >
         Upgrade Now
