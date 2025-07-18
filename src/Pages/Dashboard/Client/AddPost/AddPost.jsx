@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import useAuth from "../../../../Hooks/UseAuth";
 import { useNavigate } from "react-router";
@@ -7,6 +7,21 @@ import axios from "axios";
 const AddPost = () => {
   const navigate = useNavigate();
   //   const axiosSecure = useAxiosSecure();
+  const [tags, setTags] = useState([]);
+  useEffect(() => {
+    // if (user?.email) {
+    axios
+      .get("http://localhost:3000/tag-data")
+      .then((response) => {
+        setTags(response.data || []);
+        console.log(response);
+      })
+      .catch((error) => {
+        console.error("Error fetching event data:", error);
+        setTags([]);
+      });
+    // }
+  }, [axios]);
 
   const { user } = useAuth();
   const handleCreateUsers = (e) => {
@@ -111,22 +126,19 @@ const AddPost = () => {
           </fieldset>
 
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
-            <label className="label">Post Category</label>
+            <label className="label">Tag</label>
             <select
               name="category"
               defaultValue="Pick a browser"
               className="select w-full outline-2 outline-[#129ee7]"
               required
             >
-              <option disabled={false}>Pick a Post Category</option>
-              <option>Clean-up drives</option>
-              <option>Tree plantation drives</option>
-              <option>Blood donation camps</option>
-              <option>Water and sanitation projects</option>
-              <option>Road safety and transport education</option>
-              <option>Sanitation and hygiene awareness drives</option>
-              <option>Health camps and check-ups for senior citizens</option>
-              <option>Self-employment and entrepreneurship workshops</option>
+              <option disabled={false}>Pick a Tag</option>
+              {tags.map((tag) => (
+                <option key={tag._id} value={tag.tag}>
+                  {tag.tag}
+                </option>
+              ))}
             </select>
           </fieldset>
           {/* <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">

@@ -6,7 +6,7 @@ import Footer from "../../Pages/Shared/Footer/Footer";
 const RootLayout = () => {
   return (
     <div>
-      <nav>
+      <nav className="sticky top-0 z-50">
         <NavBar></NavBar>
       </nav>
       <main>

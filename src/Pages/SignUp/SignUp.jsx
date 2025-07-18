@@ -3,18 +3,28 @@ import Swal from "sweetalert2";
 import { toast, ToastContainer } from "react-toastify";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../../Context/AuthContext";
+import axios from "axios";
 
 const SignUp = () => {
   const { user, setUser, signUpUser, updateUser } = use(AuthContext);
   const Navigate = useNavigate();
-  const handleSignUp = (e) => {
+  const handleSignUp = async (e) => {
     e.preventDefault();
-    const name = e.target.name.value;
-    const email = e.target.email.value;
-    const photo = e.target.photo.value;
+    const name = e.target?.name?.value;
+    const email = e.target?.email?.value;
+    const image = e.target?.image?.files[0];
+    // return console.log(image)
+    const formData = new FormData();
+    formData.append("image", image);
     const password = e.target.password.value;
-    const userData = { name, email, photo, password };
-    console.log(userData);
+    const { data } = await axios.post(
+      `https://api.imgbb.com/1/upload?key=${
+        import.meta.env.VITE_IMGBB_API_KEY
+      }`,
+      formData
+    );
+    const imageURL = data?.data?.display_url;
+    const userData = { name, email, image: imageURL, password };
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{6,}$/;
     if (!passwordRegex.test(password)) {
@@ -32,7 +42,7 @@ const SignUp = () => {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ name, email, photo }),
+          body: JSON.stringify(userData),
         })
           .then((response) => response.json())
           .then((data) => {
@@ -45,9 +55,9 @@ const SignUp = () => {
               });
             }
           });
-        updateUser({ displayName: name, photoURL: photo })
+        updateUser({ displayName: name, photoURL: imageURL })
           .then(() => {
-            setUser({ ...user, displayName: name, photoURL: photo });
+            setUser({ ...user, displayName: name, photoURL: imageURL });
           })
           .catch((error) => {
             console.log(error);
@@ -58,7 +68,7 @@ const SignUp = () => {
       });
   };
   return (
-    <div className="hero min-h-screen">
+    <div className="hero min-h-screen bg-gradient-to-br from-blue-50 to-yellow-200">
       <div className="hero-content flex-col lg:flex-row-reverse">
         <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
           <div className="card-body">
@@ -84,9 +94,9 @@ const SignUp = () => {
               />
               <label className="label">Photo Url</label>
               <input
-                type="url"
-                name="photo"
-                className="input"
+                type="file"
+                className="file-input"
+                name="image"
                 placeholder="Enter Your Photo Url"
                 required
               />
@@ -99,12 +109,12 @@ const SignUp = () => {
                 required
               />
               <button className="relative inline-block px-4 py-2 font-medium group">
-            <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-[#129ee7] group-hover:-translate-x-0 group-hover:-translate-y-0"></span>
-            <span className="absolute inset-0 w-full h-full bg-white border-2 border-[#129ee7] group-hover:bg-[#129ee7]"></span>
-            <span className="relative text-black group-hover:text-white">
-              Sign Up
-            </span>
-          </button>
+                <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-[#129ee7] group-hover:-translate-x-0 group-hover:-translate-y-0"></span>
+                <span className="absolute inset-0 w-full h-full bg-white border-2 border-[#129ee7] group-hover:bg-[#129ee7]"></span>
+                <span className="relative text-black group-hover:text-white">
+                  Sign Up
+                </span>
+              </button>
               <p>
                 Already Have An Account? <Link to="/auth/sign-in">Login</Link>
               </p>

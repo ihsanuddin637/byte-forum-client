@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import MyPostTable from "../../../MyPostTable/MyPostTable";
-import useAuth from "../../../../Hooks/UseAuth";
+import useAuth from "../../../../Hooks/useAuth";
 
 const MyPost = () => {
   const { user } = useAuth();

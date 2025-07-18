@@ -2,7 +2,7 @@ import React from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { toast, ToastContainer } from "react-toastify";
 import { FcSportsMode } from "react-icons/fc";
-import useAuth from "../../../Hooks/UseAuth";
+import useAuth from "../../../Hooks/useAuth";
 
 const NavBar = () => {
   const { user, logOut } = useAuth();
@@ -31,9 +31,9 @@ const NavBar = () => {
         className={({ isActive }) =>
           isActive ? "border-b-2 font-extrabold text-[#129ee7]" : ""
         }
-        to="/about"
+        to="/membership"
       >
-        <li>About</li>
+        <li>Membership</li>
       </NavLink>
       <NavLink
         className={({ isActive }) =>
@@ -54,7 +54,7 @@ const NavBar = () => {
     </>
   );
   return (
-    <div className="navbar bg-base-300 shadow-sm px-0 lg:px-12">
+    <div className="navbar bg-blue-50 shadow-sm px-0 lg:px-12">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">

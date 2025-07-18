@@ -15,6 +15,7 @@ import ManageUsers from "./../Pages/Dashboard/Admin/ManageUsers/ManageUsers";
 import MakeAnnouncement from "../Pages/Dashboard/Admin/MakeAnnouncement/MakeAnnouncement";
 import ReportedComment from "./../Pages/Dashboard/Admin/ReportedComment/ReportedComment";
 import PrivateRoute from "./PrivateRoute";
+import PostDetails from "../Pages/PostDetails/PostDetails";
 
 export const router = createBrowserRouter([
   {
@@ -23,6 +24,14 @@ export const router = createBrowserRouter([
     errorElement: <Error></Error>,
     children: [
       { index: true, Component: Home },
+      {
+        path: "/post-details/:id",
+        element: (
+          <PrivateRoute>
+            <PostDetails></PostDetails>
+          </PrivateRoute>
+        ),
+      },
       {
         path: "/membership",
         Component: Membership,

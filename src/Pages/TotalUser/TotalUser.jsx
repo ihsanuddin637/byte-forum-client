@@ -21,7 +21,7 @@ const TotalUser = () => {
   return (
     <div className="h-16 p-5 rounded-xl bg-blue-100 flex justify-between items-center">
       <div>
-        <p>Total Post</p>
+        <p>Total User</p>
         <h4>{totalUsers.length}</h4>
       </div>
       <div>

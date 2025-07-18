@@ -6,7 +6,7 @@ const TagManagement = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const tag = e.target.tag.value;
-    const allTag = { Tag: tag };
+    const allTag = { tag: tag };
     axios.post("http://localhost:3000/tag-data", allTag).then((data) => {
       console.log(data.data);
       if (data.data.insertedId) {
@@ -15,7 +15,7 @@ const TagManagement = () => {
               icon: "success",
               draggable: true,
             });
-            // form.reset();
+            e.form.reset();
       }
     });
   };

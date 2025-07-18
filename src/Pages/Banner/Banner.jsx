@@ -1,11 +1,12 @@
 import React from "react";
+import Tags from "../Tags/Tags";
 
 const Banner = () => {
   return (
-    <div>
+    <div className="py-4">
       <form className="flex justify-center">
         <input
-          className="bg-base-200 outline-2 outline-red-300 rounded-lg shadow-md p-2 w-1/3"
+          className="bg-base-200 outline-2 outline-red-300 rounded-lg shadow-md p-2 w-[500px]"
           type="text"
           placeholder="Search Here.."
         />
@@ -21,6 +22,7 @@ const Banner = () => {
           ></span>
         </button>
       </form>
+      <Tags></Tags>
     </div>
   );
 };
