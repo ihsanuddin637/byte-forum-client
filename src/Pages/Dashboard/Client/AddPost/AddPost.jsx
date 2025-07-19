@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
-import useAuth from "../../../../Hooks/UseAuth";
 import { useNavigate } from "react-router";
 import axios from "axios";
+import useAuth from "../../../../Hooks/useAuth";
 
 const AddPost = () => {
   const navigate = useNavigate();

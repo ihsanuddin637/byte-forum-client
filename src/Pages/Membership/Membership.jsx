@@ -44,7 +44,7 @@ const Membership = () => {
           a Gold Member
         </div>
         <Elements stripe={stripePromise}>
-          <CheckOutForm />
+          <CheckOutForm goldPrice={goldPrice} />
         </Elements>
 
     

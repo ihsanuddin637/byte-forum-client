@@ -2,11 +2,21 @@ import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import './CheckOutForm.css'
 import { useState } from "react";
 
-const CheckOutForm = () => {
+
+const CheckOutForm = ({goldPrice}) => {
   const stripe = useStripe();
   const elements = useElements();
   const [cardError, setCardError] = useState(null)
   const [processing, setProcessing] = useState(false)
+//   const [clientSecret, setClientSecret] = useState('')
+//   useEffect(() => {
+//     const getClientSecret = async () => {
+//         axios.post('create-payment', {
+//             price: goldPrice
+//         })
+//     }
+//     getClientSecret()
+//   }, [axios, goldPrice])
 
 
   const handleSubmit = async (event) => {
@@ -38,6 +48,8 @@ const CheckOutForm = () => {
     if (error) {
       console.log("[error]", error);
       setCardError(error.message)
+      setProcessing(false)
+      return
     } else {
       console.log("[PaymentMethod]", paymentMethod);
     }
@@ -69,7 +81,7 @@ const CheckOutForm = () => {
         disabled={!stripe || processing}
         className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-full font-semibold transition mt-1"
       >
-        Upgrade Now
+        {`Pay Now ${goldPrice}$`}
       </button>
     </form>
   );
