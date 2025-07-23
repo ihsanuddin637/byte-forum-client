@@ -16,6 +16,7 @@ import MakeAnnouncement from "../Pages/Dashboard/Admin/MakeAnnouncement/MakeAnno
 import ReportedComment from "./../Pages/Dashboard/Admin/ReportedComment/ReportedComment";
 import PrivateRoute from "./PrivateRoute";
 import PostDetails from "../Pages/PostDetails/PostDetails";
+import CommentDetails from "../Pages/CommentDetails/CommentDetails";
 
 export const router = createBrowserRouter([
   {
@@ -73,6 +74,14 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <MyPost></MyPost>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "my-post/comment-details",
+        element: (
+          <PrivateRoute>
+            <CommentDetails></CommentDetails>
           </PrivateRoute>
         ),
       },

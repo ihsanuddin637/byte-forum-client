@@ -1,25 +1,7 @@
-import React, { useState } from "react";
 import Tags from "../Tags/Tags";
-import axios from "axios";
 
-const Banner = () => {
-  const [tags, setTags] = useState([]);
-  const [search, setSearch] = useState("");
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
-
-    try {
-      const response = await axios.get(
-        `http://localhost:3000/search-by-tag?search=${search}`
-      );
-      setTags(response.data || []);
-      console.log("Search results:", response.data);
-    } catch (error) {
-      console.error("Error fetching search results:", error);
-      setTags([]);
-    }
-  };
+const Banner = ({tags, search, setSearch, handleSearch}) => {
 
   return (
     <div className="py-4">

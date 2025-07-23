@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 
 const MyPostTable = ({ myPost }) => {
   const { title, upVote } = myPost;
@@ -7,7 +8,7 @@ const MyPostTable = ({ myPost }) => {
       <th></th>
       <td>{title}</td>
       <td>{upVote}</td>
-      <td>Comment</td>
+      <td className="cursor-pointer"><Link to='/dashboard/my-post/comment-details'>Comment</Link></td>
       <td>Delete</td>
     </tr>
   );

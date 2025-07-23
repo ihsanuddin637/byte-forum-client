@@ -2,27 +2,42 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import AllPost from "../../AllPost/AllPost";
 
-const HomepageCenter = () => {
+const HomepageCenter = ({ tags, searchAttempted, search }) => {
   const [allPosts, setAllPosts] = useState([]);
+
+  // Load default posts
   useEffect(() => {
-    // if (user?.email) {
     axios
       .get("http://localhost:3000/post-data/order")
       .then((response) => {
         setAllPosts(response.data || []);
-        console.log(response);
       })
       .catch((error) => {
         console.error("Error fetching event data:", error);
         setAllPosts([]);
       });
-    // }
-  }, [axios]);
+  }, []);
+
+  // Update posts based on search result (tags)
+  useEffect(() => {
+    if (tags.length > 0) {
+      setAllPosts(tags);
+    } else if (searchAttempted) {
+      setAllPosts([]); // show 'no result found'
+    }
+  }, [tags, searchAttempted]);
+
   return (
     <div className="grid gap-y-5">
-      {allPosts.map((allPost) => (
-        <AllPost key={allPost._id} allPost={allPost}></AllPost>
-      ))}
+      {searchAttempted && tags.length === 0 ? (
+        <p className="text-center text-gray-500 mt-4">
+          No results found for "<span className="font-semibold">{search}</span>"
+        </p>
+      ) : (
+        allPosts.map((allPost) => (
+          <AllPost key={allPost._id} allPost={allPost} />
+        ))
+      )}
     </div>
   );
 };
