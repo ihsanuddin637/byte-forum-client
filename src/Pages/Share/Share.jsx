@@ -14,14 +14,14 @@ const Share = () => {
         <div className="modal-box text-center space-y-4 space-x-2">
           <h3 className="font-bold text-lg">Share this post</h3>
           <FacebookShareButton url={currentPageUrl} hashtag="#code">
-            <button className="btn btn-primary flex items-center gap-2">
+            <p className="btn btn-primary flex items-center gap-2">
               <FaFacebook className="hover:text-[#1877F2] text-2xl" /> Share on Facebook
-            </button>
+            </p>
           </FacebookShareButton>
           <WhatsappShareButton url={currentPageUrl} hashtag="#code">
-            <button className="btn bg-[#25D366] text-[#e0e7ff] flex items-center gap-2">
+            <p className="btn bg-[#25D366] text-[#e0e7ff] flex items-center gap-2">
               <FaWhatsapp className="text-white text-2xl" /> Share on WhatsApp
-            </button>
+            </p>
           </WhatsappShareButton>
         </div>
         <form method="dialog" className="modal-backdrop">

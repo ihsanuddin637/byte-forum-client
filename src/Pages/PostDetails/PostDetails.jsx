@@ -11,6 +11,7 @@ import Share from "../Share/Share";
 const PostDetails = () => {
   const { id } = useParams();
   const [allPosts, setAllPosts] = useState([]);
+  const [upVote, setUpVote] = useState(0);
   useEffect(() => {
     // if (user?.email) {
     axios
@@ -25,7 +26,31 @@ const PostDetails = () => {
       });
     // }
   }, [id, axios]);
-  const { name, photo, title, category, time, description } = allPosts;
+
+  const { _id, name, photo, title, category, time, description } = allPosts;
+
+  const handleUpVote = () => {
+    const increase = upVote + 1;
+    setUpVote(increase);
+
+    fetch(`http://localhost:3000/post-data/upVote/${_id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ upVote: increase }), // only needed if using $set on backend
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log(data);
+        if (data.modifiedCount > 0) {
+          console.log("Successfully Upvoted!");
+        }
+      })
+      .catch((error) => {
+        console.error("Upvote failed:", error);
+      });
+  };
   return (
     <div className="card bg-blue-50 card-md shadow-sm my-3 max-w-2/3 mx-auto">
       <div className="p-8">
@@ -41,11 +66,11 @@ const PostDetails = () => {
         <h4>{title}</h4>
         <p>{description}</p>
         <div className="justify-start card-actions">
-          <button className="rounded-full">#{category}</button>
+          <button className="rounded-full badge badge-primary">#{category}</button>
         </div>
         <div className="flex items-center justify-around text-xl">
           <div className="flex items-center gap-2">
-            <p>
+            <p onClick={handleUpVote} className="cursor-pointer">
               <BiUpvote />
             </p>
             <p>
