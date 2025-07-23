@@ -5,8 +5,6 @@ import { BiDownvote } from "react-icons/bi";
 import { FaRegComment } from "react-icons/fa";
 import { PiShareFatThin } from "react-icons/pi";
 import { useParams } from "react-router";
-import Comment from "../Comment/Comment";
-import Share from "../Share/Share";
 
 const PostDetails = () => {
   const { id } = useParams();
@@ -66,7 +64,9 @@ const PostDetails = () => {
         <h4>{title}</h4>
         <p>{description}</p>
         <div className="justify-start card-actions">
-          <button className="rounded-full badge badge-primary">#{category}</button>
+          <button className="rounded-full badge badge-primary">
+            #{category}
+          </button>
         </div>
         <div className="flex items-center justify-around text-xl">
           <div className="flex items-center gap-2">
@@ -78,10 +78,10 @@ const PostDetails = () => {
             </p>
           </div>
           <div>
-            <Comment></Comment>
+            <FaRegComment />
           </div>
           <div>
-            <Share></Share>
+            <PiShareFatThin />
           </div>
         </div>
       </div>

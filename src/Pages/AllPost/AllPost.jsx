@@ -1,8 +1,11 @@
 import React from "react";
 import { Link } from "react-router";
+import Comment from "../Comment/Comment";
+import Share from "../Share/Share";
+import { BiDownvote, BiUpvote } from "react-icons/bi";
 
 const AllPost = ({ allPost }) => {
-  const { name, photo, time, title, _id, category } = allPost;
+  const { name, photo, time, title, _id, upVote, downVote } = allPost;
   return (
     <Link to={`/post-details/${_id}`}>
       <div className="card bg-white card-md shadow-sm">
@@ -17,8 +20,21 @@ const AllPost = ({ allPost }) => {
             </div>
           </div>
           <p>{title}</p>
-          <div className="justify-end card-actions">
-            <button className="btn btn-primary">{category}</button>
+          <div className="flex items-center justify-around text-xl">
+            <div className="flex items-center gap-2">
+              <p className="flex items-center gap-1">
+                <BiUpvote />{upVote}
+              </p>
+              <p className="flex items-center gap-1">
+                <BiDownvote />{downVote}
+              </p>
+            </div>
+            <div>
+              <Comment></Comment>
+            </div>
+            <div>
+              <Share></Share>
+            </div>
           </div>
         </div>
       </div>
