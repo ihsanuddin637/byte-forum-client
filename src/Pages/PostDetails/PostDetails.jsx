@@ -5,6 +5,8 @@ import { BiDownvote } from "react-icons/bi";
 import { FaRegComment } from "react-icons/fa";
 import { PiShareFatThin } from "react-icons/pi";
 import { useParams } from "react-router";
+import Comment from "../Comment/Comment";
+import Share from "../Share/Share";
 
 const PostDetails = () => {
   const { id } = useParams();
@@ -78,10 +80,10 @@ const PostDetails = () => {
             </p>
           </div>
           <div>
-            <FaRegComment />
+            <Comment></Comment>
           </div>
           <div>
-            <PiShareFatThin />
+            <Share></Share>
           </div>
         </div>
       </div>

@@ -1,10 +1,28 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import Comment from "../Comment/Comment";
 import Share from "../Share/Share";
 import { BiDownvote, BiUpvote } from "react-icons/bi";
+import axios from "axios";
+import { FaRegComment } from "react-icons/fa";
+import { PiShareFatThin } from "react-icons/pi";
 
 const AllPost = ({ allPost }) => {
+  const [comments, setComments] = useState([]);
+  useEffect(() => {
+    // if (user?.email) {
+    axios
+      .get("http://localhost:3000/comment-data")
+      .then((response) => {
+        setComments(response.data || []);
+        console.log(response);
+      })
+      .catch((error) => {
+        console.error("Error fetching event data:", error);
+        setComments([]);
+      });
+    // }
+  }, [axios]);
   const { name, photo, time, title, _id, upVote, downVote } = allPost;
   return (
     <Link to={`/post-details/${_id}`}>
@@ -23,17 +41,24 @@ const AllPost = ({ allPost }) => {
           <div className="flex items-center justify-around text-xl">
             <div className="flex items-center gap-2">
               <p className="flex items-center gap-1">
-                <BiUpvote />{upVote}
+                <BiUpvote />
+                {upVote}
               </p>
               <p className="flex items-center gap-1">
-                <BiDownvote />{downVote}
+                <BiDownvote />
+                {downVote}
               </p>
             </div>
             <div>
-              <Comment></Comment>
+              <FaRegComment />
+              {comments.map((comment) => (
+                <p key={comment._id} comment={comment}>
+                  {comment.length}
+                </p>
+              ))}
             </div>
             <div>
-              <Share></Share>
+              <PiShareFatThin />
             </div>
           </div>
         </div>

@@ -1,11 +1,30 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FaRegComment } from "react-icons/fa";
 import useAuth from "./../../Hooks/useAuth";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { useParams } from "react-router";
 
 const Comment = () => {
+  const { id } = useParams();
   const { user } = useAuth();
+  const [comment, setComment] = useState([]);
+  useEffect(() => {
+    // if (user?.email) {
+    axios
+      .get(`http://localhost:3000/post-data/${id}`)
+      .then((response) => {
+        setComment(response.data || []);
+        console.log(response);
+      })
+      .catch((error) => {
+        console.error("Error fetching event data:", error);
+        setComment([]);
+      });
+    // }
+  }, [id, axios]);
+
+  const { _id } = comment;
 
   const handleComment = (e) => {
     e.preventDefault();
@@ -18,6 +37,7 @@ const Comment = () => {
       name: user.displayName,
       photo: user.photoURL,
       createdAt: new Date().toISOString(),
+      postId: _id,
     };
 
     axios
