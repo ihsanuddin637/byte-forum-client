@@ -28,6 +28,7 @@ const ManageUsers = () => {
               <th></th>
               <th>User Name</th>
               <th>User Email</th>
+              <th>Role</th>
               <th>Subscription Status</th>
               <th>Make Admin</th>
             </tr>
