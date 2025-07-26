@@ -1,28 +1,28 @@
-import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import Comment from "../Comment/Comment";
 import Share from "../Share/Share";
 import { BiDownvote, BiUpvote } from "react-icons/bi";
-import axios from "axios";
 import { FaRegComment } from "react-icons/fa";
 import { PiShareFatThin } from "react-icons/pi";
 
 const AllPost = ({ allPost }) => {
-  const [comments, setComments] = useState([]);
-  useEffect(() => {
-    // if (user?.email) {
-    axios
-      .get("http://localhost:3000/comment-data")
-      .then((response) => {
-        setComments(response.data || []);
-        console.log(response);
-      })
-      .catch((error) => {
-        console.error("Error fetching event data:", error);
-        setComments([]);
-      });
-    // }
-  }, [axios]);
+  // const { id } = useParams()
+  // const [commentCount, setCommentCount] = useState([]);
+  // console.log(commentCount)
+    // useEffect(() => {
+    //   // if (user?.email) {
+    //   axios
+    //     .get(`http://localhost:3000/post-comment-data/${id}`)
+    //     .then((response) => {
+    //       setCommentCount(response.data || []);
+    //       console.log(response);
+    //     })
+    //     .catch((error) => {
+    //       console.error("Error fetching event data:", error);
+    //       setCommentCount([]);
+    //     });
+    //   // }
+    // }, [id, axios]);
   const { name, photo, time, title, _id, upVote, downVote } = allPost;
   return (
     <Link to={`/post-details/${_id}`}>
@@ -51,11 +51,11 @@ const AllPost = ({ allPost }) => {
             </div>
             <div>
               <FaRegComment />
-              {comments.map((comment) => (
+              {/* {comments.map((comment) => (
                 <p key={comment._id} comment={comment}>
                   {comment.length}
                 </p>
-              ))}
+              ))} */}
             </div>
             <div>
               <PiShareFatThin />

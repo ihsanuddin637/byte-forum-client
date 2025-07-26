@@ -10,6 +10,9 @@ import useAuth from "../../../../Hooks/useAuth";
 const AdminProfile = () => {
   const { user } = useAuth();
   const [adminsInfo, setAdminsInfo] = useState([]);
+  const [totalComments, setTotalComments] = useState([]);
+  const [totalPosts, setTotalPosts] = useState([]);
+  const [totalUsers, setTotalUsers] = useState([]);
   useEffect(() => {
     // if (user?.email) {
     axios
@@ -25,7 +28,6 @@ const AdminProfile = () => {
     // }
   }, [user?.email, axios]);
 
-  const [totalPosts, setTotalPosts] = useState([]);
   useEffect(() => {
     // if (user?.email) {
     axios
@@ -41,7 +43,6 @@ const AdminProfile = () => {
     // }
   }, [axios]);
 
-  const [totalComments, setTotalComments] = useState([]);
   useEffect(() => {
     // if (user?.email) {
     axios
@@ -57,7 +58,6 @@ const AdminProfile = () => {
     // }
   }, [axios]);
 
-  const [totalUsers, setTotalUsers] = useState([]);
   useEffect(() => {
     // if (user?.email) {
     axios
@@ -73,14 +73,13 @@ const AdminProfile = () => {
     // }
   }, [axios]);
 
-  const { name, email, image } = adminsInfo;
-  // console.table({ name, email, image });
+  const { name, email, photo } = adminsInfo;
   return (
     <div className="w-10/12 mx-auto">
       <div className="flex items-center gap-5 border-2 border-blue-50 rounded-xl bg-blue-50 px-5 py-5">
         <div className="relative">
-          <img className="rounded-full" src={image} alt="" />
-          <span className="badge badge-secondary absolute top-18 -right-6">
+          <img className="rounded-full w-20 h-20" src={photo} alt="" />
+          <span className="badge badge-secondary absolute top-16 -right-6">
             Admin
           </span>
         </div>

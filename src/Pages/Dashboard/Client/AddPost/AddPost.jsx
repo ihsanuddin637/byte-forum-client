@@ -52,7 +52,7 @@ const AddPost = () => {
     });
   };
   return (
-    <div className="max-w-11/12 mx-auto my-16">
+    <div className="max-w-10/12 mx-auto my-16">
       <h2 className="text-[#129ee7] text-center pb-5 font-bold text-5xl">
         Create Post
       </h2>

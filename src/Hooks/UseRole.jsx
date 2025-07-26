@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import useAuth from "./UseAuth";
+import useAuth from "./useAuth";
+
 
 const useRole = () => {
   const { user } = useAuth();
@@ -18,11 +19,12 @@ const useRole = () => {
           setIsRoleLoading(false)
         })
         .catch((error) => {
+          setIsRoleLoading(false)
           console.error("Error fetching user role:", error);
           setRole(null);
         });
     }
-  }, [user?.email, axios]);
+  }, [user?.email]);
 
   return [role, isRoleLoading];
 };

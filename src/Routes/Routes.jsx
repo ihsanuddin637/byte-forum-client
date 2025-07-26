@@ -2,7 +2,6 @@ import { createBrowserRouter } from "react-router";
 import RootLayout from "../Layouts/RootLayout/RootLayout";
 import Error from "../Pages/Error/Error";
 import Home from "../Pages/Home/Home";
-import Membership from "../Pages/Membership/Membership";
 import AuthLayout from "./../Layouts/AuthLayout/AuthLayout";
 import SignIn from "../Pages/SignIn/SignIn";
 import SignUp from "../Pages/SignUp/SignUp";
@@ -10,13 +9,16 @@ import DashboardLayout from "./../Layouts/DashboardLayout/DashboardLayout";
 import ClientProfile from "./../Pages/Dashboard/Client/ClientProfile/ClientProfile";
 import AddPost from "../Pages/Dashboard/Client/AddPost/AddPost";
 import MyPost from "../Pages/Dashboard/Client/MyPost/MyPost";
-import AdminProfile from "./../Pages/Dashboard/Admin/AdminProfile/AdminProfile";
-import ManageUsers from "./../Pages/Dashboard/Admin/ManageUsers/ManageUsers";
-import MakeAnnouncement from "../Pages/Dashboard/Admin/MakeAnnouncement/MakeAnnouncement";
-import ReportedComment from "./../Pages/Dashboard/Admin/ReportedComment/ReportedComment";
 import PrivateRoute from "./PrivateRoute";
 import PostDetails from "../Pages/PostDetails/PostDetails";
 import CommentDetails from "../Pages/CommentDetails/CommentDetails";
+import AdminRoute from "./AdminRoute";
+import AdminProfile from "../Pages/Dashboard/Admin/AdminProfile/AdminProfile";
+import ManageUsers from "../Pages/Dashboard/Admin/ManageUsers/ManageUsers";
+import ReportedComment from "./../Pages/Dashboard/Admin/ReportedComment/ReportedComment";
+import MakeAnnouncement from "./../Pages/Dashboard/Admin/MakeAnnouncement/MakeAnnouncement";
+import Membership from "./../Pages/Membership/Membership";
+import ClientRoute from "./ClientRoute";
 
 export const router = createBrowserRouter([
   {
@@ -35,7 +37,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "/membership",
-        Component: Membership,
+        element: (
+          <PrivateRoute>
+            <Membership></Membership>
+          </PrivateRoute>
+        ),
       },
     ],
   },
@@ -59,13 +65,21 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "my-profile",
-        Component: ClientProfile,
+        element: (
+          <PrivateRoute>
+            <ClientRoute>
+              <ClientProfile></ClientProfile>
+            </ClientRoute>
+          </PrivateRoute>
+        ),
       },
       {
         path: "add-post",
         element: (
           <PrivateRoute>
-            <AddPost></AddPost>
+            <ClientRoute>
+              <AddPost></AddPost>
+            </ClientRoute>
           </PrivateRoute>
         ),
       },
@@ -73,7 +87,9 @@ export const router = createBrowserRouter([
         path: "my-post",
         element: (
           <PrivateRoute>
-            <MyPost></MyPost>
+            <ClientRoute>
+              <MyPost></MyPost>
+            </ClientRoute>
           </PrivateRoute>
         ),
       },
@@ -81,25 +97,51 @@ export const router = createBrowserRouter([
         path: "my-post/comment-details",
         element: (
           <PrivateRoute>
-            <CommentDetails></CommentDetails>
+            <ClientRoute>
+              <CommentDetails></CommentDetails>
+            </ClientRoute>
           </PrivateRoute>
         ),
       },
       {
         path: "admin-profile",
-        Component: AdminProfile,
+        element: (
+          <PrivateRoute>
+            <AdminRoute>
+              <AdminProfile></AdminProfile>
+            </AdminRoute>
+          </PrivateRoute>
+        ),
       },
       {
         path: "manage-users",
-        Component: ManageUsers,
+        element: (
+          <PrivateRoute>
+            <AdminRoute>
+              <ManageUsers></ManageUsers>
+            </AdminRoute>
+          </PrivateRoute>
+        ),
       },
       {
         path: "reported-comment",
-        Component: ReportedComment,
+        element: (
+          <PrivateRoute>
+            <AdminRoute>
+              <ReportedComment></ReportedComment>
+            </AdminRoute>
+          </PrivateRoute>
+        ),
       },
       {
         path: "make-announcement",
-        Component: MakeAnnouncement,
+        element: (
+          <PrivateRoute>
+            <AdminRoute>
+              <MakeAnnouncement></MakeAnnouncement>
+            </AdminRoute>
+          </PrivateRoute>
+        ),
       },
     ],
   },

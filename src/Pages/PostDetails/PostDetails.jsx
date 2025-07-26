@@ -55,7 +55,7 @@ const PostDetails = () => {
     <div className="card bg-blue-50 card-md shadow-sm my-3 max-w-2/3 mx-auto">
       <div className="p-8">
         <div className="flex gap-2 items-center">
-          <img className="w-6 h-6 rounded-full" src={photo} alt="" />
+          <img className="w-8 h-8 rounded-full" src={photo} alt="" />
           <div>
             <h2>{name}</h2>
             <p>

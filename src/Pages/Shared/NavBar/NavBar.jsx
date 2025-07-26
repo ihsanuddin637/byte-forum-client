@@ -3,20 +3,27 @@ import { Link, NavLink, useNavigate } from "react-router";
 import { toast, ToastContainer } from "react-toastify";
 import { FcSportsMode } from "react-icons/fc";
 import useAuth from "../../../Hooks/useAuth";
+import useRole from "../../../Hooks/UseRole";
+import Loading from "../../Loading/Loading";
 
 const NavBar = () => {
   const { user, logOut } = useAuth();
+  const [role, isRoleLoading] = useRole();
   const navigate = useNavigate();
+
   const handleSignOut = () => {
     logOut()
       .then(() => {
         navigate("/");
-        toast.warn("Sign Out Successfully");
+        toast.warn("Signed out successfully");
       })
       .catch((error) => {
         console.log(error);
       });
   };
+
+  if (isRoleLoading) <Loading />;
+
   const links = (
     <>
       <NavLink
@@ -53,6 +60,7 @@ const NavBar = () => {
       </NavLink>
     </>
   );
+
   return (
     <div className="navbar bg-blue-50 shadow-sm px-0 lg:px-12">
       <div className="navbar-start">
@@ -65,13 +73,12 @@ const NavBar = () => {
               viewBox="0 0 24 24"
               stroke="currentColor"
             >
-              {" "}
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
                 d="M4 6h16M4 12h8m-8 6h16"
-              />{" "}
+              />
             </svg>
           </div>
           <ul
@@ -82,33 +89,24 @@ const NavBar = () => {
           </ul>
         </div>
         <div className="flex items-center">
-          {/* <p className="hidden lg:flex">
-            <img
-              className="w-12 h-12 text-[#129ee7]"
-              src="/assets/logo_header.png"
-              alt=""
-            />
-          </p> */}
-
           <a className="text-base lg:text-3xl text-[#129ee7] font-medium lg:font-extrabold">
             Byte Forum
           </a>
         </div>
       </div>
-      {/* <div className="navbar-center">
-        
-      </div> */}
+
       <div className="navbar-end pr-1.5">
         <div className="hidden lg:flex">
           <ul className="menu menu-horizontal px-1 gap-3">{links}</ul>
         </div>
+
         {user ? (
           <div className="dropdown">
             <div tabIndex={0}>
               <img
                 className="rounded-full w-10 h-10 border-4 border-[#129ee7]"
-                src={user.photoURL}
-                alt=""
+                src={user.photoURL || "/default-avatar.png"}
+                alt="User"
               />
             </div>
             <ul
@@ -116,16 +114,20 @@ const NavBar = () => {
               className="dropdown-content menu -ml-24 bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
             >
               <li className="hover:bg-[#129ee7] hover:text-white">
-                <a>{user.displayName}</a>
+                <span>{user.displayName}</span>
               </li>
               <li className="hover:bg-[#129ee7] hover:text-white">
-                <Link to="/dashboard/my-profile">Dashboard</Link>
+                {role === "Client" ? (
+                  <Link to="/dashboard/my-profile">User Dashboard</Link>
+                ) : (
+                  <Link to="/dashboard/admin-profile">Admin Dashboard</Link>
+                )}
               </li>
               <li
                 className="hover:bg-[#129ee7] hover:text-white"
                 onClick={handleSignOut}
               >
-                <Link>Sign Out</Link>
+                <span>Sign Out</span>
               </li>
             </ul>
           </div>
@@ -135,7 +137,7 @@ const NavBar = () => {
               <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-[#129ee7] group-hover:-translate-x-0 group-hover:-translate-y-0"></span>
               <span className="absolute inset-0 w-full h-full bg-white border-2 border-[#129ee7] group-hover:bg-[#129ee7]"></span>
               <span className="relative text-black group-hover:text-white">
-                Sign In
+                Join Us
               </span>
             </button>
           </Link>

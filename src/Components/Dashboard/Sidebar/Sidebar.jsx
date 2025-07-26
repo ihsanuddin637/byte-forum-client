@@ -18,8 +18,8 @@ import {
 import { GoReport } from "react-icons/go";
 import useRole from "../../../Hooks/UseRole";
 import Loading from "../../../Pages/Loading/Loading";
-import useAuth from "../../../Hooks/UseAuth";
 import { toast } from "react-toastify";
+import useAuth from "../../../Hooks/useAuth";
 const Sidebar = () => {
   const { logOut } = useAuth();
   const [isActive, setActive] = useState(false);
@@ -92,7 +92,7 @@ const Sidebar = () => {
           <div className="flex flex-col justify-between flex-1 mt-6">
             <nav>
               <ul>
-                {role === "client" && (
+                {role === "Client" && (
                   <NavLink
                     className={({ isActive }) =>
                       `flex items-center px-4 py-2 my-1 transition-colors duration-300 transform  hover:bg-gray-300   hover:text-gray-700 ${
@@ -110,7 +110,7 @@ const Sidebar = () => {
                   </NavLink>
                 )}
 
-                {role === "client" && (
+                {role === "Client" && (
                   <NavLink
                     className={({ isActive }) =>
                       `flex items-center px-4 py-2 my-1 transition-colors duration-300 transform  hover:bg-gray-300   hover:text-gray-700 ${
@@ -128,7 +128,7 @@ const Sidebar = () => {
                   </NavLink>
                 )}
 
-                {role === "client" && (
+                {role === "Client" && (
                   <NavLink
                     className={({ isActive }) =>
                       `flex items-center px-4 py-2 my-1 transition-colors duration-300 transform  hover:bg-gray-300   hover:text-gray-700 ${
@@ -146,7 +146,7 @@ const Sidebar = () => {
                   </NavLink>
                 )}
 
-                {role === "admin" && (
+                {role === "Admin" && (
                   <NavLink
                     className={({ isActive }) =>
                       `flex items-center px-4 py-2 my-1 transition-colors duration-300 transform  hover:bg-gray-300   hover:text-gray-700 ${
@@ -164,7 +164,7 @@ const Sidebar = () => {
                   </NavLink>
                 )}
 
-                {role === "admin" && (
+                {role === "Admin" && (
                   <NavLink
                     className={({ isActive }) =>
                       `flex items-center px-4 py-2 my-1 transition-colors duration-300 transform  hover:bg-gray-300   hover:text-gray-700 ${
@@ -181,7 +181,7 @@ const Sidebar = () => {
                     </li>
                   </NavLink>
                 )}
-                {role === "admin" && (
+                {role === "Admin" && (
                   <NavLink
                     className={({ isActive }) =>
                       `flex items-center px-4 py-2 my-1 transition-colors duration-300 transform  hover:bg-gray-300   hover:text-gray-700 ${
@@ -198,7 +198,7 @@ const Sidebar = () => {
                     </li>
                   </NavLink>
                 )}
-                {role === "admin" && (
+                {role === "Admin" && (
                   <NavLink
                     className={({ isActive }) =>
                       `flex items-center px-4 py-2 my-1 transition-colors duration-300 transform  hover:bg-gray-300   hover:text-gray-700 ${

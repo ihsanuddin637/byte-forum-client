@@ -1,7 +1,7 @@
 import React from "react";
 import { Navigate, useLocation } from "react-router";
 import Loading from './../Pages/Loading/Loading';
-import useAuth from "../Hooks/UseAuth";
+import useAuth from "../Hooks/useAuth";
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();

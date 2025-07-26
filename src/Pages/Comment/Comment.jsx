@@ -24,7 +24,7 @@ const Comment = () => {
     // }
   }, [id, axios]);
 
-  const { _id } = comment;
+  const { _id, name, email } = comment;
 
   const handleComment = (e) => {
     e.preventDefault();
@@ -33,11 +33,13 @@ const Comment = () => {
 
     const allComment = {
       comment,
-      email: user.email,
-      name: user.displayName,
-      photo: user.photoURL,
+      commenter_email: user.email,
+      commenter_name: user.displayName,
+      commenter_photo: user.photoURL,
       createdAt: new Date().toISOString(),
       postId: _id,
+      post_owner_name: name,
+      post_owner_email: email,
     };
 
     axios
