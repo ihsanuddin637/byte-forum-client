@@ -1,11 +1,11 @@
 import React from "react";
 import { Navigate, useLocation } from "react-router";
-import Loading from './../Pages/Loading/Loading';
+import Loading from "./../Pages/Loading/Loading";
 import useAuth from "../Hooks/useAuth";
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();
-  console.log(user)
+  console.log(user);
   const location = useLocation();
   if (loading) {
     return <Loading></Loading>;

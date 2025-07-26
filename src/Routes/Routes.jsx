@@ -94,7 +94,7 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: "my-post/comment-details",
+        path: "my-post/comment-details/:id",
         element: (
           <PrivateRoute>
             <ClientRoute>

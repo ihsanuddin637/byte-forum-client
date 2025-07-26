@@ -1,7 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 
 const CommentDetailsTable = ({ singleComment }) => {
+  const [isdisabled, setIsDisabled] = useState(true);
+  const [submitReport, setSubmitReport] = useState([]);
+  console.log(submitReport);
   const { commenter_name, commenter_email, comment } = singleComment;
+  const handdleComment = (e, singleComment) => {
+    const ReportedComment = e.target.value;
+    // console.log(data, singleComment);
+    setSubmitReport({ ReportedComment, ...singleComment });
+    setIsDisabled(false);
+  };
+
+  const handleReport = () => {
+    console.log("Hello");
+  };
   return (
     <tr className="hover:bg-base-300">
       <th></th>
@@ -9,16 +22,30 @@ const CommentDetailsTable = ({ singleComment }) => {
       <td>{commenter_email}</td>
       <td>{comment}</td>
       <td>
-        <fieldset className="fieldset">
-          <select defaultValue="Pick One Feedback" className="select">
+        <form className="fieldset">
+          <select
+            onChange={(e) => handdleComment(e, singleComment)}
+            defaultValue="Pick One Feedback"
+            className="select"
+          >
             <option disabled={false}>Pick One Feedback</option>
             <option>Off-topic or irrelevant</option>
             <option>Abusive or disrespectful language</option>
             <option>Spam or promotional content</option>
           </select>
-        </fieldset>
+        </form>
       </td>
-      <td className="btn btn-primary">Report To Admin</td>
+      <td>
+        <button
+          onClick={handleReport}
+          disabled={isdisabled}
+          className={`btn btn-primary ${
+            isdisabled ? "cursor-not-allowed" : ""
+          }`}
+        >
+          Report To Admin
+        </button>
+      </td>
     </tr>
   );
 };

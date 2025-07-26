@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
-import useAuth from "../../Hooks/useAuth";
 import axios from "axios";
 import CommentDetailsTable from "../CommentDetailsTable/CommentDetailsTable";
+import { useParams } from "react-router";
 
 const CommentDetails = () => {
-  const { user } = useAuth();
+  const { id } = useParams();
   const [comments, setComments] = useState([]);
+  console.log(comments);
   useEffect(() => {
     // if (user?.email) {
     axios
-      .get(`http://localhost:3000/my-comment/${user.email}`)
+      .get(`http://localhost:3000/post-comment-data/${id}`)
       .then((response) => {
         setComments(response.data || []);
         console.log(response);
@@ -19,7 +20,7 @@ const CommentDetails = () => {
         setComments([]);
       });
     // }
-  }, [user.email, axios]);
+  }, [id, axios]);
   return (
     <div>
       <div className="overflow-x-auto">
@@ -37,7 +38,8 @@ const CommentDetails = () => {
           </thead>
           <tbody>
             {comments.map((singleComment) => (
-              <CommentDetailsTable key={singleComment._id}
+              <CommentDetailsTable
+                key={singleComment._id}
                 singleComment={singleComment}
               ></CommentDetailsTable>
             ))}
