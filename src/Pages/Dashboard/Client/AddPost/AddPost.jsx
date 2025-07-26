@@ -47,7 +47,7 @@ const AddPost = () => {
           draggable: true,
         });
         form.reset();
-        navigate("/");
+        navigate("/dashboard/my-post");
       }
     });
   };

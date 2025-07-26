@@ -3,7 +3,6 @@ import React, { useState } from "react";
 const CommentDetailsTable = ({ singleComment }) => {
   const [isdisabled, setIsDisabled] = useState(true);
   const [submitReport, setSubmitReport] = useState([]);
-  console.log(submitReport);
   const { commenter_name, commenter_email, comment } = singleComment;
   const handdleComment = (e, singleComment) => {
     const ReportedComment = e.target.value;
@@ -13,7 +12,21 @@ const CommentDetailsTable = ({ singleComment }) => {
   };
 
   const handleReport = () => {
-    console.log("Hello");
+    fetch("http://localhost:3000/reported-comment", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(submitReport),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log(data);
+        if (data.insertedId) {
+          console.log("Successfully Comment Reported To Admin");
+          setIsDisabled(true);
+        }
+      });
   };
   return (
     <tr className="hover:bg-base-300">

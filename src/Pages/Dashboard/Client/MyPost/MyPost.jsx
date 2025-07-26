@@ -37,7 +37,7 @@ const MyPost = () => {
           </thead>
           <tbody>
             {myPosts.map((myPost) => (
-              <MyPostTable key={myPost._id} myPost={myPost}></MyPostTable>
+              <MyPostTable myPosts={myPosts} setMyPosts={setMyPosts} key={myPost._id} myPost={myPost}></MyPostTable>
             ))}
           </tbody>
         </table>
