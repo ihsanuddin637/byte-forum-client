@@ -1,13 +1,14 @@
-import axios from "axios";
 import React, { useEffect, useState } from "react";
 import HomeRightCard from "../HomeRightCard/HomeRightCard";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
 
 const HomepageRight = () => {
   const [announcements, setAnnouncements] = useState([]);
+  const axiosSecure = useAxiosSecure();
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get("http://localhost:3000/announcement-data")
+    axiosSecure
+      .get("announcement-data")
       .then((response) => {
         setAnnouncements(response.data || []);
         console.log(response);
@@ -17,7 +18,7 @@ const HomepageRight = () => {
         setAnnouncements([]);
       });
     // }
-  }, [axios]);
+  }, [axiosSecure]);
   return (
     <div className="sticky top-0 grid gap-y-5">
       {announcements.map((announcement) => (

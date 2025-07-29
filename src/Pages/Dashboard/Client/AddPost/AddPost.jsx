@@ -1,21 +1,23 @@
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { Link, useNavigate } from "react-router";
-import axios from "axios";
 import useAuth from "../../../../Hooks/useAuth";
+import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
 
 const AddPost = () => {
   const navigate = useNavigate();
   const [tags, setTags] = useState([]);
   const [postCount, setPostCount] = useState([]);
   const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
 
   const [userData, setUserData] = useState([]);
+  console.log(userData);
 
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get(`http://localhost:3000/users/${user?.email}`)
+    axiosSecure
+      .get(`users/${user?.email}`)
       .then((response) => {
         setUserData(response.data || []);
         console.log(response);
@@ -25,14 +27,14 @@ const AddPost = () => {
         setUserData([]);
       });
     // }
-  }, [user?.email, axios]);
+  }, [user?.email, axiosSecure]);
 
   const { membership } = userData;
   console.log(membership);
 
   useEffect(() => {
-    axios
-      .get("http://localhost:3000/tag-data")
+    axiosSecure
+      .get("tag-data")
       .then((response) => {
         setTags(response.data || []);
         console.log(response);
@@ -41,11 +43,11 @@ const AddPost = () => {
         console.error("Error fetching tag data:", error);
         setTags([]);
       });
-  }, []);
+  }, [axiosSecure]);
 
   useEffect(() => {
-    axios
-      .get(`http://localhost:3000/user/${user.email}`)
+    axiosSecure
+      .get(`user/${user.email}`)
       .then((response) => {
         setPostCount(response.data || []);
         console.log(response);
@@ -54,7 +56,7 @@ const AddPost = () => {
         console.error("Error fetching user data:", error);
         setPostCount([]);
       });
-  }, [user?.email]);
+  }, [user?.email, axiosSecure]);
 
   const handleCreateUsers = (e) => {
     e.preventDefault();
@@ -66,17 +68,19 @@ const AddPost = () => {
     groupData.downVote = Number(0);
 
     console.log(groupData);
-    axios.post("http://localhost:3000/post-data", groupData).then((data) => {
-      if (data.data.insertedId) {
-        Swal.fire({
-          title: "Successfully Post Created!",
-          icon: "success",
-          draggable: true,
-        });
-        form.reset();
-        navigate("/dashboard/my-post");
-      }
-    });
+    axiosSecure
+      .post("post-data", groupData)
+      .then((data) => {
+        if (data.data.insertedId) {
+          Swal.fire({
+            title: "Successfully Post Created!",
+            icon: "success",
+            draggable: true,
+          });
+          form.reset();
+          navigate("/dashboard/my-post");
+        }
+      });
   };
 
   return (

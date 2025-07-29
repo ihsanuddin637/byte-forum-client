@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import CommentDetailsTable from "../CommentDetailsTable/CommentDetailsTable";
 import { useParams } from "react-router";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
 
 const CommentDetails = () => {
   const { id } = useParams();
   const [comments, setComments] = useState([]);
+  const axiosSecure = useAxiosSecure();
   console.log(comments);
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get(`http://localhost:3000/post-comment-data/${id}`)
+    axiosSecure
+      .get(`post-comment-data/${id}`)
       .then((response) => {
         setComments(response.data || []);
         console.log(response);
@@ -20,7 +21,7 @@ const CommentDetails = () => {
         setComments([]);
       });
     // }
-  }, [id, axios]);
+  }, [id, axiosSecure]);
   return (
     <div>
       <div className="overflow-x-auto">

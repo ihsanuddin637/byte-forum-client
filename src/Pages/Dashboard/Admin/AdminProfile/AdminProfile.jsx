@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import TotalPost from "./../../../TotalPost/TotalPost";
 import TotalUser from "../../../TotalUser/TotalUser";
 import TotalComment from "../../../TotalComment/TotalComment";
 import AdminPieChart from "../../../AdminPieChart/AdminPieChart";
 import TagManagement from "../../../TagManagement/TagManagement";
 import useAuth from "../../../../Hooks/useAuth";
+import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
 
 const AdminProfile = () => {
   const { user } = useAuth();
@@ -13,10 +13,11 @@ const AdminProfile = () => {
   const [totalComments, setTotalComments] = useState([]);
   const [totalPosts, setTotalPosts] = useState([]);
   const [totalUsers, setTotalUsers] = useState([]);
+  const axiosSecure = useAxiosSecure();
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get(`http://localhost:3000/users/${user?.email}`)
+    axiosSecure
+      .get(`users/${user?.email}`)
       .then((response) => {
         setAdminsInfo(response.data || []);
         console.log(response);
@@ -26,12 +27,12 @@ const AdminProfile = () => {
         setAdminsInfo([]);
       });
     // }
-  }, [user?.email, axios]);
+  }, [user?.email, axiosSecure]);
 
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get("http://localhost:3000/post-data")
+    axiosSecure
+      .get("post-data")
       .then((response) => {
         setTotalPosts(response.data || []);
         console.log(response);
@@ -41,12 +42,12 @@ const AdminProfile = () => {
         setTotalPosts([]);
       });
     // }
-  }, [axios]);
+  }, [axiosSecure]);
 
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get("http://localhost:3000/comment-data")
+    axiosSecure
+      .get("comment-data")
       .then((response) => {
         setTotalComments(response.data || []);
         console.log(response);
@@ -56,12 +57,12 @@ const AdminProfile = () => {
         setTotalComments([]);
       });
     // }
-  }, [axios]);
-  
+  }, [axiosSecure]);
+
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get("http://localhost:3000/user-data")
+    axiosSecure
+      .get("user-data")
       .then((response) => {
         setTotalUsers(response.data || []);
         console.log(response);
@@ -71,7 +72,7 @@ const AdminProfile = () => {
         setTotalUsers([]);
       });
     // }
-  }, [axios]);
+  }, [axiosSecure]);
 
   const { name, email, photo } = adminsInfo;
   return (

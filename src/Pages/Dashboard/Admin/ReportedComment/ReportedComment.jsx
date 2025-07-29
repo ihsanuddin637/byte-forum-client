@@ -1,14 +1,15 @@
-import axios from "axios";
 import React, { useEffect, useState } from "react";
 import ReportedCommentTable from "../../../ReportedCommentTable/ReportedCommentTable";
+import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
 
 const ReportedComment = () => {
   const [reportedComments, setReportedComments] = useState([]);
+  const axiosSecure = useAxiosSecure();
   console.log(reportedComments);
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get("http://localhost:3000/reported-comment")
+    axiosSecure
+      .get("reported-comment")
       .then((response) => {
         setReportedComments(response.data || []);
         console.log(response);
@@ -18,7 +19,7 @@ const ReportedComment = () => {
         setReportedComments([]);
       });
     // }
-  }, [axios]);
+  }, [axiosSecure]);
   return (
     <div>
       <div className="overflow-x-auto">

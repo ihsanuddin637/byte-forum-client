@@ -1,15 +1,16 @@
-import axios from "axios";
 import React, { useEffect, useState } from "react";
 import MyPostTable from "../../../MyPostTable/MyPostTable";
 import useAuth from "../../../../Hooks/useAuth";
+import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
 
 const MyPost = () => {
   const { user } = useAuth();
   const [myPosts, setMyPosts] = useState([]);
+  const axiosSecure = useAxiosSecure();
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get(`http://localhost:3000/user/${user.email}`)
+    axiosSecure
+      .get(`user/${user.email}`)
       .then((response) => {
         setMyPosts(response.data || []);
         console.log(response);
@@ -19,7 +20,7 @@ const MyPost = () => {
         setMyPosts([]);
       });
     // }
-  }, [user?.email, axios]);
+  }, [user?.email, axiosSecure]);
 
   return (
     <div>
@@ -37,7 +38,12 @@ const MyPost = () => {
           </thead>
           <tbody>
             {myPosts.map((myPost) => (
-              <MyPostTable myPosts={myPosts} setMyPosts={setMyPosts} key={myPost._id} myPost={myPost}></MyPostTable>
+              <MyPostTable
+                myPosts={myPosts}
+                setMyPosts={setMyPosts}
+                key={myPost._id}
+                myPost={myPost}
+              ></MyPostTable>
             ))}
           </tbody>
         </table>

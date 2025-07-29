@@ -12,6 +12,7 @@ const PostDetails = () => {
   const { id } = useParams();
   const [allPosts, setAllPosts] = useState([]);
   const [upVote, setUpVote] = useState(0);
+  const [downVote, setDownVote] = useState(0);
   useEffect(() => {
     // if (user?.email) {
     axios
@@ -51,6 +52,28 @@ const PostDetails = () => {
         console.error("Upvote failed:", error);
       });
   };
+  const handleDownVote = () => {
+    const decrease = downVote + 1;
+    setDownVote(decrease);
+
+    fetch(`http://localhost:3000/post-data/downVote/${_id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ upVote: decrease }), // only needed if using $set on backend
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log(data);
+        if (data.modifiedCount > 0) {
+          console.log("Successfully DownVoted!");
+        }
+      })
+      .catch((error) => {
+        console.error("Upvote failed:", error);
+      });
+  };
   return (
     <div className="card bg-blue-50 card-md shadow-sm my-3 max-w-2/3 mx-auto">
       <div className="p-8">
@@ -75,7 +98,7 @@ const PostDetails = () => {
             <p onClick={handleUpVote} className="cursor-pointer">
               <BiUpvote />
             </p>
-            <p>
+            <p onClick={handleDownVote} className="cursor-pointer">
               <BiDownvote />
             </p>
           </div>

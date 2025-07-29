@@ -4,17 +4,18 @@ import { Elements } from "@stripe/react-stripe-js";
 import CheckOutForm from "../../Components/Form/CheckOutForm";
 import { loadStripe } from "@stripe/stripe-js";
 import useAuth from "../../Hooks/useAuth";
-import axios from "axios";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PK_KEY);
 const Membership = () => {
   const { user } = useAuth();
   const [userData, setUserData] = useState([]);
+  const axiosSecure = useAxiosSecure();
 
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get(`http://localhost:3000/users/${user?.email}`)
+    axiosSecure
+      .get(`users/${user?.email}`)
       .then((response) => {
         setUserData(response.data || []);
         console.log(response);
@@ -24,7 +25,7 @@ const Membership = () => {
         setUserData([]);
       });
     // }
-  }, [user?.email, axios]);
+  }, [user?.email, axiosSecure]);
 
   const { membership } = userData;
   const goldPrice = 9.99; // You can also make this dynamic

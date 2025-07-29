@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import TotalPost from "./../../../TotalPost/TotalPost";
 import TotalUser from "../../../TotalUser/TotalUser";
 import TotalComment from "../../../TotalComment/TotalComment";
@@ -7,18 +6,19 @@ import AdminPieChart from "../../../AdminPieChart/AdminPieChart";
 import TagManagement from "../../../TagManagement/TagManagement";
 import useAuth from "../../../../Hooks/useAuth";
 import ClientProfilePost from "../../../ClientProfilePost/ClientProfilePost";
+import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
 // import ClientProfilePost from "../../../ClientProfilePost/ClientProfilePost";
 
 const ClientProfile = () => {
   const { user } = useAuth();
+  const AxiosSecure = useAxiosSecure();
   const [adminsInfo, setAdminsInfo] = useState([]);
   const [myPosts, setMyPosts] = useState([]);
   console.log(myPosts);
 
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get(`http://localhost:3000/users/${user?.email}`)
+    AxiosSecure.get(`users/${user?.email}`)
       .then((response) => {
         setAdminsInfo(response.data || []);
         console.log(response);
@@ -28,14 +28,13 @@ const ClientProfile = () => {
         setAdminsInfo([]);
       });
     // }
-  }, [user?.email, axios]);
+  }, [user?.email, AxiosSecure]);
 
   const { name, email, photo, membership } = adminsInfo;
 
   useEffect(() => {
     // if (user?.email) {
-    axios
-      .get(`http://localhost:3000/my-post/user/${user?.email}`)
+    AxiosSecure.get(`my-post/user/${user?.email}`)
       .then((response) => {
         setMyPosts(response.data || []);
         console.log(response);
@@ -45,25 +44,26 @@ const ClientProfile = () => {
         setMyPosts([]);
       });
     // }
-  }, [user?.email, axios]);
+  }, [user?.email, AxiosSecure]);
 
   return (
     <div className="w-10/12 mx-auto space-y-10">
       <div className="flex items-center gap-5 rounded-xl bg-base-200 shadow-sm px-5 py-5">
         <div className="relative">
           <img className="rounded-full w-20 h-20" src={photo} alt="" />
-          {
-            membership === "Gold" ? <img
-            className="absolute top-12 -right-0 w-24 h-20"
-            src="https://i.postimg.cc/sxTSZ1Tf/badge.png"
-            alt=""
-          /> : <img
-            className="absolute top-12 -right-0 w-24 h-20"
-            src="https://i.postimg.cc/Pq4w2sGS/bronze-badge.png"
-            alt=""
-          />
-          }
-          
+          {membership === "Gold" ? (
+            <img
+              className="absolute top-12 -right-0 w-24 h-20"
+              src="https://i.postimg.cc/sxTSZ1Tf/badge.png"
+              alt=""
+            />
+          ) : (
+            <img
+              className="absolute top-12 -right-0 w-24 h-20"
+              src="https://i.postimg.cc/Pq4w2sGS/bronze-badge.png"
+              alt=""
+            />
+          )}
         </div>
         <div>
           <h2>{name}</h2>

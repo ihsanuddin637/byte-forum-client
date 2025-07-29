@@ -1,21 +1,21 @@
-import axios from "axios";
 import React from "react";
 import Swal from "sweetalert2";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
 
 const TagManagement = () => {
+  const axiosSecure = useAxiosSecure();
   const handleSubmit = (e) => {
     e.preventDefault();
     const tag = e.target.tag.value;
     const allTag = { tag: tag };
-    axios.post("http://localhost:3000/tag-data", allTag).then((data) => {
+    axiosSecure.post("tag-data", allTag).then((data) => {
       console.log(data.data);
       if (data.data.insertedId) {
-          Swal.fire({
-              title: "Successfully Tag added",
-              icon: "success",
-              draggable: true,
-            });
-            e.form.reset();
+        Swal.fire({
+          title: "Successfully Tag added",
+          icon: "success",
+          draggable: true,
+        });
       }
     });
   };

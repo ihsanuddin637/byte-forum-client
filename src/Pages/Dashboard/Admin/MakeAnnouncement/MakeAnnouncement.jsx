@@ -1,10 +1,10 @@
 import React from "react";
 import Swal from "sweetalert2";
-import axios from "axios";
 import useAuth from "../../../../Hooks/useAuth";
+import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
 
 const MakeAnnouncement = () => {
-  //   const axiosSecure = useAxiosSecure();
+  const axiosSecure = useAxiosSecure();
 
   const { user } = useAuth();
   const handleCreateUsers = (e) => {
@@ -14,7 +14,7 @@ const MakeAnnouncement = () => {
     const groupData = Object.fromEntries(formData.entries());
 
     console.log(groupData);
-    axios.post("http://localhost:3000/announcement-data", groupData).then((data) => {
+    axiosSecure.post("announcement-data", groupData).then((data) => {
       console.log(data.data);
       if (data.data.insertedId) {
         Swal.fire({
@@ -76,7 +76,6 @@ const MakeAnnouncement = () => {
               placeholder="Post Description"
               required
             ></textarea>
-
           </fieldset>
         </div>
 

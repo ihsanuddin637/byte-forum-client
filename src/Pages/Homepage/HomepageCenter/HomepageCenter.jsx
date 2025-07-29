@@ -4,55 +4,68 @@ import axios from "axios";
 
 const HomepageCenter = ({ tags, searchAttempted, search }) => {
   const [allPosts, setAllPosts] = useState([]);
-  const [pageCount, setPageCount] = useState({}); // should be a number
-  console.log(pageCount);
-  const { count } = pageCount;
-  console.log("The Total Data is:", count);
-  // const [itemsPerPage, setItemsPerPage] = useState(5);
-  const itemsPerPage = 5;
-  const numberOfPages = Math.ceil((count || 0) / itemsPerPage);
-  const pages = [...Array(numberOfPages).keys()]; // call keys() with ()
-  console.log(pages);
+  const [pageCount, setPageCount] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [itemsPerPage, setItemsPerPage] = useState(5);
 
-  // Load default posts
+  const numberOfPages = Math.ceil(pageCount / itemsPerPage);
+  const pages = [...Array(numberOfPages).keys()];
+
+  // 🔁 Load paginated posts
   useEffect(() => {
+    if (tags.length > 0 || searchAttempted) return;
+
     axios
-      .get("http://localhost:3000/post-data/order")
+      .get(
+        `http://localhost:3000/pagination?page=${currentPage}&limit=${itemsPerPage}`
+      )
       .then((response) => {
         setAllPosts(response.data || []);
       })
       .catch((error) => {
-        console.error("Error fetching event data:", error);
+        console.error("Error fetching post data:", error);
         setAllPosts([]);
       });
-  }, []);
+  }, [currentPage, itemsPerPage, tags, searchAttempted]);
 
+  // 🔢 Get total post count
   useEffect(() => {
     axios
       .get("http://localhost:3000/post-data-count")
-      .then((response) => {
-        setPageCount(response.data || {});
+      .then((res) => {
+        setPageCount(res.data.count || 0);
       })
-      .catch((error) => {
-        console.error("Error fetching event data:", error);
-        setPageCount({});
+      .catch((err) => {
+        console.error("Error fetching count:", err);
+        setPageCount(0);
       });
-  }, [axios]);
+  }, []);
 
-  // Update posts based on search result (tags)
+  // 🔍 If search happens
   useEffect(() => {
     if (tags.length > 0) {
       setAllPosts(tags);
     } else if (searchAttempted) {
-      setAllPosts([]); // show 'no result found'
+      setAllPosts([]);
     }
   }, [tags, searchAttempted]);
 
   const handleItemsPerPage = (e) => {
-    console.log(e.target.value);
     const val = parseInt(e.target.value);
-    console.log(val);
-    // setItemsPerPage(val);
+    setItemsPerPage(val);
+    setCurrentPage(0);
+  };
+
+  const handlePrev = () => {
+    if (currentPage > 0) {
+      setCurrentPage((prev) => prev - 1);
+    }
+  };
+
+  const handleNext = () => {
+    if (currentPage < numberOfPages - 1) {
+      setCurrentPage((prev) => prev + 1);
+    }
   };
 
   return (
@@ -66,22 +79,43 @@ const HomepageCenter = ({ tags, searchAttempted, search }) => {
           <AllPost key={allPost._id} allPost={allPost} />
         ))
       )}
-      <div>
+
+      {/* Pagination */}
+      <div className="text-center space-x-1 mt-4">
+        <button
+          onClick={handlePrev}
+          disabled={currentPage === 0}
+          className="btn btn-sm btn-outline"
+        >
+          Prev
+        </button>
         {pages.map((page) => (
-          <button key={page} className="btn btn-primary bg-red-500">
-            {page}
+          <button
+            key={page}
+            onClick={() => setCurrentPage(page)}
+            className={`btn btn-sm ${
+              page === currentPage ? "btn-primary" : "btn-outline"
+            }`}
+          >
+            {page + 1}
           </button>
         ))}
+        <button
+          onClick={handleNext}
+          disabled={currentPage === numberOfPages - 1}
+          className="btn btn-sm btn-outline"
+        >
+          Next
+        </button>
+
         <select
-          name=""
-          id=""
+          className="ml-4 border px-2 py-1 rounded"
           value={itemsPerPage}
           onChange={handleItemsPerPage}
         >
+          <option value="5">5</option>
           <option value="10">10</option>
           <option value="20">20</option>
-          <option value="50">50</option>
-          <option value="100">100</option>
         </select>
       </div>
     </div>
