@@ -37,7 +37,7 @@ const SignUp = () => {
       .then((result) => {
         console.log(result);
         Navigate("/");
-        fetch("http://localhost:3000/user-data", {
+        fetch("https://byte-forum-server.vercel.app/user-data", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

@@ -31,7 +31,7 @@ const NavBar = () => {
   useEffect(() => {
     // if (user?.email) {
     axios
-      .get("http://localhost:3000/announcement-data")
+      .get("https://byte-forum-server.vercel.app/announcement-data")
       .then((response) => {
         setAnnouncements(response.data || []);
         console.log(response);

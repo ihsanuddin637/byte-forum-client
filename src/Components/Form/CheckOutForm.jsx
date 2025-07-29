@@ -17,7 +17,7 @@ const CheckOutForm = ({ goldPrice }) => {
     const getClientSecret = async () => {
       try {
         const { data } = await axios.post(
-          "http://localhost:3000/create-payment",
+          "https://byte-forum-server.vercel.app/create-payment",
           {
             price: goldPrice,
           }
@@ -72,7 +72,7 @@ const CheckOutForm = ({ goldPrice }) => {
         setSuccess("Payment successful! 🎉"); // ✅ show success message
         console.log("PaymentIntent:", paymentIntent);
         const membership = "Gold";
-        fetch(`http://localhost:3000/update/membership/${user?.email}`, {
+        fetch(`https://byte-forum-server.vercel.app/update/membership/${user?.email}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",

@@ -8,7 +8,7 @@ const HomepageLeft = () => {
   useEffect(() => {
     // if (user?.email) {
     axios
-      .get("http://localhost:3000/user-data")
+      .get("https://byte-forum-server.vercel.app/user-data")
       .then((response) => {
         setAllUsers(response?.data || []);
         console.log(response);

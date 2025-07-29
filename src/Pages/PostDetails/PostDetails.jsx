@@ -16,7 +16,7 @@ const PostDetails = () => {
   useEffect(() => {
     // if (user?.email) {
     axios
-      .get(`http://localhost:3000/post-data/${id}`)
+      .get(`https://byte-forum-server.vercel.app/post-data/${id}`)
       .then((response) => {
         setAllPosts(response.data || []);
         console.log(response);
@@ -34,7 +34,7 @@ const PostDetails = () => {
     const increase = upVote + 1;
     setUpVote(increase);
 
-    fetch(`http://localhost:3000/post-data/upVote/${_id}`, {
+    fetch(`https://byte-forum-server.vercel.app/post-data/upVote/${_id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -56,7 +56,7 @@ const PostDetails = () => {
     const decrease = downVote + 1;
     setDownVote(decrease);
 
-    fetch(`http://localhost:3000/post-data/downVote/${_id}`, {
+    fetch(`https://byte-forum-server.vercel.app/post-data/downVote/${_id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

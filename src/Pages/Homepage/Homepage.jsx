@@ -17,7 +17,7 @@ const handleSearch = async (e) => {
 
   try {
     const response = await axios.get(
-      `http://localhost:3000/search-by-tag?search=${search}`
+      `https://byte-forum-server.vercel.app/search-by-tag?search=${search}`
     );
     setTags(response.data);
     console.log("Search results:", response.data);
@@ -30,13 +30,13 @@ const handleSearch = async (e) => {
     <div>
       <Banner tags={tags} setTags={setTags} search={search} setSearch={setSearch} handleSearch={handleSearch}></Banner>
       <div className="grid grid-cols-12 gap-5">
-        <div className="col-span-3">
+        <div className="col-span-3 hidden lg:flex">
           <HomepageLeft></HomepageLeft>
         </div>
-        <div className="col-span-6">
+        <div className="col-span-12 lg:col-span-6">
           <HomepageCenter search={search} setSearch={setSearch} tags={tags} setTags={setTags} searchAttempted={searchAttempted}></HomepageCenter>
         </div>
-        <div className="col-span-3">
+        <div className="col-span-3 hidden lg:flex">
           <HomepageRight></HomepageRight>
         </div>
       </div>

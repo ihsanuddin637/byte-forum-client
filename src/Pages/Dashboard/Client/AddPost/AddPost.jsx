@@ -35,7 +35,7 @@ const AddPost = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3000/tag-data")
+      .get("https://byte-forum-server.vercel.app/tag-data")
       .then((response) => {
         setTags(response.data || []);
         console.log(response);

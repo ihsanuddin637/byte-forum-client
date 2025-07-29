@@ -7,7 +7,7 @@ const Tags = () => {
   useEffect(() => {
     // if (user?.email) {
     axios
-      .get("http://localhost:3000/tag-data")
+      .get("https://byte-forum-server.vercel.app/tag-data")
       .then((response) => {
         setTags(response.data || []);
         console.log(response);
@@ -19,7 +19,7 @@ const Tags = () => {
     // }
   }, [axios]);
   return (
-    <div className="flex items-center justify-center my-5 gap-x-3">
+    <div className="flex flex-wrap items-center justify-center my-5 gap-x-3">
       {tags.map((singleTag) => (
         <SingleTag key={singleTag._id} singleTag={singleTag}></SingleTag>
       ))}

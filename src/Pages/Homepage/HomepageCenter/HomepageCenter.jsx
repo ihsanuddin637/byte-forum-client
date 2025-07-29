@@ -17,7 +17,7 @@ const HomepageCenter = ({ tags, searchAttempted, search }) => {
 
     axios
       .get(
-        `http://localhost:3000/pagination?page=${currentPage}&limit=${itemsPerPage}`
+        `https://byte-forum-server.vercel.app/pagination?page=${currentPage}&limit=${itemsPerPage}`
       )
       .then((response) => {
         setAllPosts(response.data || []);
@@ -31,7 +31,7 @@ const HomepageCenter = ({ tags, searchAttempted, search }) => {
   // 🔢 Get total post count
   useEffect(() => {
     axios
-      .get("http://localhost:3000/post-data-count")
+      .get("https://byte-forum-server.vercel.app/post-data-count")
       .then((res) => {
         setPageCount(res.data.count || 0);
       })

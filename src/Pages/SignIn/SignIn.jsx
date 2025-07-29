@@ -35,7 +35,7 @@ const SignIn = () => {
           email: result?.user?.email,
           image: result?.user?.photoURL,
         };
-        fetch("http://localhost:3000/user-data", {
+        fetch("https://byte-forum-server.vercel.app/user-data", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

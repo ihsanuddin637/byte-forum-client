@@ -12,7 +12,7 @@ const Comment = () => {
   useEffect(() => {
     // if (user?.email) {
     axios
-      .get(`http://localhost:3000/post-data/${id}`)
+      .get(`https://byte-forum-server.vercel.app/post-data/${id}`)
       .then((response) => {
         setComment(response.data || []);
         console.log(response);
@@ -43,7 +43,7 @@ const Comment = () => {
     };
 
     axios
-      .post("http://localhost:3000/comment-data", allComment)
+      .post("https://byte-forum-server.vercel.app/comment-data", allComment)
       .then((data) => {
         if (data.data.insertedId) {
           Swal.fire({

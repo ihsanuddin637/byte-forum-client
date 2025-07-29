@@ -5,7 +5,7 @@ const ManageUsersTable = ({ allUser }) => {
 
   const handleMakeAdmin = () => {
     const role = "Admin";
-    fetch(`http://localhost:3000/user/role/${email}`, {
+    fetch(`https://byte-forum-server.vercel.app/user/role/${email}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

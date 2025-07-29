@@ -12,7 +12,7 @@ const CommentDetailsTable = ({ singleComment }) => {
   };
 
   const handleReport = () => {
-    fetch("http://localhost:3000/reported-comment", {
+    fetch("https://byte-forum-server.vercel.app/reported-comment", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

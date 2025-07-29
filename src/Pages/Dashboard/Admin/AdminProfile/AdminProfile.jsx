@@ -63,7 +63,7 @@ const AdminProfile = () => {
   useEffect(() => {
     // if (user?.email) {
     axios
-      .get("http://localhost:3000/user-data")
+      .get("https://byte-forum-server.vercel.app/user-data")
       .then((response) => {
         setTotalUsers(response.data || []);
         console.log(response);

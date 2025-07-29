@@ -17,7 +17,7 @@ const MyPostTable = ({ myPost, myPosts, setMyPosts }) => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        axios.delete(`http://localhost:3000/post-delete/${_id}`).then((data) => {
+        axios.delete(`https://byte-forum-server.vercel.app/post-delete/${_id}`).then((data) => {
           console.log(data.data);
           if (data.data.deletedCount) {
             const remainingEvent = myPosts.filter((event) => event._id !== _id);

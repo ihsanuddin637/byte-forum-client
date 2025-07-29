@@ -12,7 +12,7 @@ const AllPost = ({ allPost }) => {
     // useEffect(() => {
     //   // if (user?.email) {
     //   axios
-    //     .get(`http://localhost:3000/post-comment-data/${id}`)
+    //     .get(`https://byte-forum-server.vercel.app/post-comment-data/${id}`)
     //     .then((response) => {
     //       setCommentCount(response.data || []);
     //       console.log(response);

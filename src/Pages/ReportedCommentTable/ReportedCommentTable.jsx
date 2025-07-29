@@ -22,11 +22,11 @@ const ReportedCommentTable = ({
       if (result.isConfirmed) {
         // First delete user
         axios
-          .delete(`http://localhost:3000/user-delete/${commenter_email}`)
+          .delete(`https://byte-forum-server.vercel.app/user-delete/${commenter_email}`)
           .then(() => {
             // Then delete reported comment
             return axios.delete(
-              `http://localhost:3000/reported-comment-delete/${commenter_email}`
+              `https://byte-forum-server.vercel.app/reported-comment-delete/${commenter_email}`
             );
           })
           .then((data) => {
