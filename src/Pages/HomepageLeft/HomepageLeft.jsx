@@ -1,17 +1,16 @@
 import React, { useEffect, useState } from "react";
-import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import HomePageLeftCard from "../HomePageLeftCard/HomePageLeftCard";
+import axios from "axios";
 
 const HomepageLeft = () => {
   const [allUsers, setAllUsers] = useState([]);
-  const axiosSecure = useAxiosSecure();
   console.log(allUsers);
   useEffect(() => {
     // if (user?.email) {
-    axiosSecure
-      .get("user-data")
+    axios
+      .get("http://localhost:3000/user-data")
       .then((response) => {
-        setAllUsers(response.data || []);
+        setAllUsers(response?.data || []);
         console.log(response);
       })
       .catch((error) => {
@@ -19,7 +18,7 @@ const HomepageLeft = () => {
         setAllUsers([]);
       });
     // }
-  }, [axiosSecure]);
+  }, [axios]);
 
   return (
     <div className="sticky top-0">

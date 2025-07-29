@@ -3,6 +3,7 @@ import Swal from "sweetalert2";
 import { Link, useNavigate } from "react-router";
 import useAuth from "../../../../Hooks/useAuth";
 import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
+import axios from "axios";
 
 const AddPost = () => {
   const navigate = useNavigate();
@@ -33,8 +34,8 @@ const AddPost = () => {
   console.log(membership);
 
   useEffect(() => {
-    axiosSecure
-      .get("tag-data")
+    axios
+      .get("http://localhost:3000/tag-data")
       .then((response) => {
         setTags(response.data || []);
         console.log(response);
@@ -43,7 +44,7 @@ const AddPost = () => {
         console.error("Error fetching tag data:", error);
         setTags([]);
       });
-  }, [axiosSecure]);
+  }, [axios]);
 
   useEffect(() => {
     axiosSecure
@@ -68,19 +69,17 @@ const AddPost = () => {
     groupData.downVote = Number(0);
 
     console.log(groupData);
-    axiosSecure
-      .post("post-data", groupData)
-      .then((data) => {
-        if (data.data.insertedId) {
-          Swal.fire({
-            title: "Successfully Post Created!",
-            icon: "success",
-            draggable: true,
-          });
-          form.reset();
-          navigate("/dashboard/my-post");
-        }
-      });
+    axiosSecure.post("post-data", groupData).then((data) => {
+      if (data.data.insertedId) {
+        Swal.fire({
+          title: "Successfully Post Created!",
+          icon: "success",
+          draggable: true,
+        });
+        form.reset();
+        navigate("/dashboard/my-post");
+      }
+    });
   };
 
   return (

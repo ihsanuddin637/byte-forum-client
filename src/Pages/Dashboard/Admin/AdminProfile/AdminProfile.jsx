@@ -6,6 +6,7 @@ import AdminPieChart from "../../../AdminPieChart/AdminPieChart";
 import TagManagement from "../../../TagManagement/TagManagement";
 import useAuth from "../../../../Hooks/useAuth";
 import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
+import axios from "axios";
 
 const AdminProfile = () => {
   const { user } = useAuth();
@@ -61,8 +62,8 @@ const AdminProfile = () => {
 
   useEffect(() => {
     // if (user?.email) {
-    axiosSecure
-      .get("user-data")
+    axios
+      .get("http://localhost:3000/user-data")
       .then((response) => {
         setTotalUsers(response.data || []);
         console.log(response);
@@ -72,7 +73,7 @@ const AdminProfile = () => {
         setTotalUsers([]);
       });
     // }
-  }, [axiosSecure]);
+  }, [axios]);
 
   const { name, email, photo } = adminsInfo;
   return (

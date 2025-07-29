@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from "react";
 import ManageUsersTable from "./../../../ManageUsersTable/ManageUsersTable";
-import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
+import axios from "axios";
 
 const ManageUsers = () => {
   const [allUsers, setAllUsers] = useState([]);
-  const axiosSecure = useAxiosSecure();
   useEffect(() => {
     // if (user?.email) {
-    axiosSecure
-      .get("user-data")
+    axios
+      .get("http://localhost:3000/user-data")
       .then((response) => {
         setAllUsers(response.data || []);
         console.log(response);
@@ -18,7 +17,7 @@ const ManageUsers = () => {
         setAllUsers([]);
       });
     // }
-  }, [axiosSecure]);
+  }, [axios]);
   return (
     <div>
       <div className="overflow-x-auto">
