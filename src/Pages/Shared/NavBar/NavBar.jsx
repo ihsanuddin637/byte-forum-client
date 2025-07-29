@@ -1,14 +1,18 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { toast, ToastContainer } from "react-toastify";
 import { FcSportsMode } from "react-icons/fc";
 import useAuth from "../../../Hooks/useAuth";
-import useRole from "../../../Hooks/UseRole";
+import useRole from "../../../Hooks/useRole";
 import Loading from "../../Loading/Loading";
+import { IoHome, IoNotificationsSharp } from "react-icons/io5";
+import { MdWorkspacePremium } from "react-icons/md";
+import axios from "axios";
 
 const NavBar = () => {
   const { user, logOut } = useAuth();
   const [role, isRoleLoading] = useRole();
+  const [announcements, setAnnouncements] = useState([]);
   const navigate = useNavigate();
 
   const handleSignOut = () => {
@@ -24,39 +28,59 @@ const NavBar = () => {
 
   if (isRoleLoading) <Loading />;
 
+  useEffect(() => {
+    // if (user?.email) {
+    axios
+      .get("http://localhost:3000/announcement-data")
+      .then((response) => {
+        setAnnouncements(response.data || []);
+        console.log(response);
+      })
+      .catch((error) => {
+        console.error("Error fetching event data:", error);
+        setAnnouncements([]);
+      });
+    // }
+  }, [axios]);
+
   const links = (
     <>
       <NavLink
         className={({ isActive }) =>
-          isActive ? "border-b-2 font-extrabold text-[#129ee7]" : ""
+          isActive ? "border-b-2 font-extrabold text-[#A82400]" : ""
         }
         to="/"
       >
-        <li>Home</li>
+        <IoHome />
       </NavLink>
       <NavLink
         className={({ isActive }) =>
-          isActive ? "border-b-2 font-extrabold text-[#129ee7]" : ""
+          isActive ? "border-b-2 font-extrabold text-[#A82400]" : ""
         }
         to="/membership"
       >
-        <li>Membership</li>
+        <MdWorkspacePremium />
       </NavLink>
-      <NavLink
-        className={({ isActive }) =>
-          isActive ? "border-b-2 font-extrabold text-[#129ee7]" : ""
-        }
-        to="/upcoming-event"
-      >
-        <li>Upcoming Event</li>
-      </NavLink>
-      <NavLink
-        className={({ isActive }) =>
-          isActive ? "border-b-2 font-extrabold text-[#129ee7]" : ""
-        }
-        to="/contact"
-      >
-        <li>Contact Us</li>
+      <NavLink className={"dropdown dropdown-bottom"}>
+        <IoNotificationsSharp className="relative" tabIndex={0} role="button" />
+        <span className="absolute top-1 text-sm right-0 w-4 h-4 rounded-full bg-red-700">
+          <small>
+            <p className="items-center justify-center text-center text-white">
+              {announcements.length}
+            </p>
+          </small>
+        </span>
+        {/* <ul
+          tabIndex={0}
+          className="dropdown-content menu bg-base-100 rounded-box z-1 w-96 p-2 shadow-sm"
+        >
+          <li>
+            <a>Item 1</a>
+          </li>
+          <li>
+            <a>Item 2</a>
+          </li>
+        </ul> */}
       </NavLink>
     </>
   );
@@ -94,12 +118,11 @@ const NavBar = () => {
           </a>
         </div>
       </div>
+      <div className="navbar-center hidden lg:flex relative">
+        <ul className="menu menu-horizontal px-1 gap-10 text-3xl">{links}</ul>
+      </div>
 
       <div className="navbar-end pr-1.5">
-        <div className="hidden lg:flex">
-          <ul className="menu menu-horizontal px-1 gap-3">{links}</ul>
-        </div>
-
         {user ? (
           <div className="dropdown">
             <div tabIndex={0}>

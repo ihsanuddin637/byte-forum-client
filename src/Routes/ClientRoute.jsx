@@ -1,7 +1,7 @@
 import React from "react";
 import { Navigate } from "react-router";
 import Loading from "../Pages/Loading/Loading";
-import useRole from "../Hooks/UseRole";
+import useRole from "../Hooks/useRole";
 
 const ClientRoute = ({ children }) => {
   const [role, isRoleLoading] = useRole();

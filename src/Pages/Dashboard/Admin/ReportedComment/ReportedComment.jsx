@@ -1,11 +1,52 @@
-import React from 'react';
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+import ReportedCommentTable from "../../../ReportedCommentTable/ReportedCommentTable";
 
 const ReportedComment = () => {
-    return (
-        <div>
-            ReportedComment
-        </div>
-    );
+  const [reportedComments, setReportedComments] = useState([]);
+  console.log(reportedComments);
+  useEffect(() => {
+    // if (user?.email) {
+    axios
+      .get("http://localhost:3000/reported-comment")
+      .then((response) => {
+        setReportedComments(response.data || []);
+        console.log(response);
+      })
+      .catch((error) => {
+        console.error("Error fetching event data:", error);
+        setReportedComments([]);
+      });
+    // }
+  }, [axios]);
+  return (
+    <div>
+      <div className="overflow-x-auto">
+        <table className="table">
+          {/* head */}
+          <thead>
+            <tr>
+              <th>Comment Id</th>
+              <th>Reported Comment</th>
+              <th>Feedback</th>
+              <th>Commenter Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reportedComments.map((reportedComment) => (
+              <ReportedCommentTable
+                key={reportedComment._id}
+                reportedComments={reportedComments}
+                setReportedComments={setReportedComments}
+                reportedComment={reportedComment}
+              ></ReportedCommentTable>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
 };
 
 export default ReportedComment;

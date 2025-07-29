@@ -7,23 +7,21 @@ const useRole = () => {
   const [role, setRole] = useState(null);
   const [isRoleLoading, setIsRoleLoading] = useState(true);
 
-
   useEffect(() => {
     if (user?.email) {
       axios
         .get(`http://localhost:3000/users/role/${user?.email}`)
         .then((response) => {
-          setRole(response.data?.role || null);
+          setRole(response.data?.role  || []);
           console.log("User Role:", response.data);
-          setIsRoleLoading(false)
+          setIsRoleLoading(false);
         })
         .catch((error) => {
           console.error("Error fetching user role:", error);
           setRole(null);
         });
     }
-  }, [user?.email, axios]);
-
+  }, [user?.email]);
   return [role, isRoleLoading];
 };
 

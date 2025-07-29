@@ -1,8 +1,6 @@
 import Tags from "../Tags/Tags";
 
-
-const Banner = ({tags, search, setSearch, handleSearch}) => {
-
+const Banner = ({ tags, search, setSearch, handleSearch }) => {
   return (
     <div className="py-4">
       <form onSubmit={handleSearch} className="flex justify-center gap-2">
@@ -25,6 +23,12 @@ const Banner = ({tags, search, setSearch, handleSearch}) => {
             data-rounded="rounded-lg"
           ></span>
         </button>
+        <fieldset className="fieldset">
+          <select defaultValue="All" className="select">
+            <option disabled={true}>All</option>
+            <option>Search By Popularity</option>
+          </select>
+        </fieldset>
       </form>
 
       {/* Show results */}

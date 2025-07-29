@@ -52,11 +52,18 @@ const ClientProfile = () => {
       <div className="flex items-center gap-5 rounded-xl bg-base-200 shadow-sm px-5 py-5">
         <div className="relative">
           <img className="rounded-full w-20 h-20" src={photo} alt="" />
-          <img
+          {
+            membership === "Gold" ? <img
+            className="absolute top-12 -right-0 w-24 h-20"
+            src="https://i.postimg.cc/sxTSZ1Tf/badge.png"
+            alt=""
+          /> : <img
             className="absolute top-12 -right-0 w-24 h-20"
             src="https://i.postimg.cc/Pq4w2sGS/bronze-badge.png"
             alt=""
           />
+          }
+          
         </div>
         <div>
           <h2>{name}</h2>

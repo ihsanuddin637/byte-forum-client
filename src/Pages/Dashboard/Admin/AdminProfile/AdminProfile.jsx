@@ -57,7 +57,7 @@ const AdminProfile = () => {
       });
     // }
   }, [axios]);
-
+  
   useEffect(() => {
     // if (user?.email) {
     axios
