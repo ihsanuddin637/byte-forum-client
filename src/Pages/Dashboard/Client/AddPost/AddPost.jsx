@@ -10,6 +10,26 @@ const AddPost = () => {
   const [postCount, setPostCount] = useState([]);
   const { user } = useAuth();
 
+  const [userData, setUserData] = useState([]);
+
+  useEffect(() => {
+    // if (user?.email) {
+    axios
+      .get(`http://localhost:3000/users/${user?.email}`)
+      .then((response) => {
+        setUserData(response.data || []);
+        console.log(response);
+      })
+      .catch((error) => {
+        console.error("Error fetching event data:", error);
+        setUserData([]);
+      });
+    // }
+  }, [user?.email, axios]);
+
+  const { membership } = userData;
+  console.log(membership);
+
   useEffect(() => {
     axios
       .get("http://localhost:3000/tag-data")
@@ -62,11 +82,13 @@ const AddPost = () => {
   return (
     <div className="max-w-10/12 mx-auto my-16">
       {postCount.length >= 5 ? (
-       <div className="max-w-xl mx-auto bg-white shadow-md rounded-lg p-8 text-center">
+        <div className="max-w-xl mx-auto bg-white shadow-md rounded-lg p-8 text-center">
           <h2 className="text-red-500 text-2xl font-semibold mb-4">
             You have reached your post limit.
           </h2>
-          <p className="text-gray-600 mb-6">Please become a member to continue posting.</p>
+          <p className="text-gray-600 mb-6">
+            Please become a member to continue posting.
+          </p>
           <Link
             to="/membership"
             className="inline-block px-6 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-md transition"

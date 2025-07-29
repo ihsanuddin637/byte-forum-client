@@ -4,15 +4,15 @@ import axios from "axios";
 
 const HomepageCenter = ({ tags, searchAttempted, search }) => {
   const [allPosts, setAllPosts] = useState([]);
-  const [pageCount, setPageCount] = useState([]); // should be a number
+  const [pageCount, setPageCount] = useState({}); // should be a number
   console.log(pageCount);
   const { count } = pageCount;
   console.log("The Total Data is:", count);
   // const [itemsPerPage, setItemsPerPage] = useState(5);
-  // const itemsPerPage = 5;
-  // const numberOfPages = Math.ceil(count / itemsPerPage);
-  // const pages = [...Array(numberOfPages).keys()]; // call keys() with ()
-  // console.log(pages);
+  const itemsPerPage = 5;
+  const numberOfPages = Math.ceil((count || 0) / itemsPerPage);
+  const pages = [...Array(numberOfPages).keys()]; // call keys() with ()
+  console.log(pages);
 
   // Load default posts
   useEffect(() => {
@@ -31,11 +31,11 @@ const HomepageCenter = ({ tags, searchAttempted, search }) => {
     axios
       .get("http://localhost:3000/post-data-count")
       .then((response) => {
-        setPageCount(response.data || []);
+        setPageCount(response.data || {});
       })
       .catch((error) => {
         console.error("Error fetching event data:", error);
-        setPageCount([]);
+        setPageCount({});
       });
   }, [axios]);
 
@@ -48,12 +48,12 @@ const HomepageCenter = ({ tags, searchAttempted, search }) => {
     }
   }, [tags, searchAttempted]);
 
-  // const handleItemsPerPage = (e) => {
-  //   console.log(e.target.value);
-  //   const val = parseInt(e.target.value);
-  //   console.log(val);
-  //   setItemsPerPage(val);
-  // };
+  const handleItemsPerPage = (e) => {
+    console.log(e.target.value);
+    const val = parseInt(e.target.value);
+    console.log(val);
+    // setItemsPerPage(val);
+  };
 
   return (
     <div className="grid gap-y-5">
@@ -67,12 +67,12 @@ const HomepageCenter = ({ tags, searchAttempted, search }) => {
         ))
       )}
       <div>
-        {/* {pages.map((page) => (
+        {pages.map((page) => (
           <button key={page} className="btn btn-primary bg-red-500">
             {page}
           </button>
-        ))} */}
-        {/* <select
+        ))}
+        <select
           name=""
           id=""
           value={itemsPerPage}
@@ -82,7 +82,7 @@ const HomepageCenter = ({ tags, searchAttempted, search }) => {
           <option value="20">20</option>
           <option value="50">50</option>
           <option value="100">100</option>
-        </select> */}
+        </select>
       </div>
     </div>
   );
