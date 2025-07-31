@@ -2,17 +2,16 @@ import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import useAuth from "../../Hooks/useAuth";
+import { useForm } from "react-hook-form";
 
 const SignIn = () => {
+  const { register, handleSubmit } = useForm();
   const { signInUser, signInWithGoogle } = useAuth();
   const [erroMesseage, setErrorMessage] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const handleSignIn = (e) => {
-    e.preventDefault();
-    const email = e.target.email.value;
-    const password = e.target.password.value;
-    console.log({ email, password });
+  const handleSignIn = (data) => {
+    const { email, password } = data;
 
     setErrorMessage("");
 
@@ -68,18 +67,18 @@ const SignIn = () => {
             <div className="text-center lg:text-left">
               <h1 className="text-5xl font-bold">Login now!</h1>
             </div>
-            <form onSubmit={handleSignIn} className="fieldset">
+            <form onSubmit={handleSubmit(handleSignIn)} className="fieldset">
               <label className="label">Email</label>
               <input
+                {...register("email")}
                 type="email"
-                name="email"
                 className="input"
                 placeholder="Email"
               />
               <label className="label">Password</label>
               <input
+                {...register("password")}
                 type="password"
-                name="password"
                 className="input"
                 placeholder="Password"
               />

@@ -1,122 +1,151 @@
-import React, { use } from "react";
+import React, { useContext } from "react";
 import Swal from "sweetalert2";
 import { toast, ToastContainer } from "react-toastify";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../../Context/AuthContext";
 import axios from "axios";
+import { useForm } from "react-hook-form";
 
 const SignUp = () => {
-  const { user, setUser, signUpUser, updateUser } = use(AuthContext);
-  const Navigate = useNavigate();
-  const handleSignUp = async (e) => {
-    e.preventDefault();
-    const name = e.target?.name?.value;
-    const email = e.target?.email?.value;
-    const image = e.target?.image?.files[0];
-    // return console.log(image)
-    const formData = new FormData();
-    formData.append("image", image);
-    const password = e.target.password.value;
-    const { data } = await axios.post(
-      `https://api.imgbb.com/1/upload?key=${
-        import.meta.env.VITE_IMGBB_API_KEY
-      }`,
-      formData
-    );
-    const imageURL = data?.data?.display_url;
-    const userData = { name, email, image: imageURL, password };
+  const { user, setUser, signUpUser, updateUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
+
+  const handleSignUp = async (data) => {
+    const { name, email, password, image } = data;
+
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{6,}$/;
     if (!passwordRegex.test(password)) {
       toast.error(
-        "Must be more than 6 characters, including, At least one number, At least one lowercase letter, At least one uppercase letter"
+        "Password must be 6+ characters, include at least 1 number, 1 uppercase, 1 lowercase & 1 special character."
       );
       return;
     }
-    signUpUser(email, password)
-      .then((result) => {
-        console.log(result);
-        Navigate("/");
-        fetch("https://byte-forum-server.vercel.app/user-data", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(userData),
-        })
-          .then((response) => response.json())
-          .then((data) => {
-            console.log(data);
-            if (data.insertedId) {
-              Swal.fire({
-                title: "Account Created Successfully!",
-                icon: "success",
-                draggable: true,
-              });
-            }
-          });
-        updateUser({ displayName: name, photoURL: imageURL })
-          .then(() => {
-            setUser({ ...user, displayName: name, photoURL: imageURL });
-          })
-          .catch((error) => {
-            console.log(error);
-          });
-      })
-      .catch((error) => {
-        toast.error(error.message);
-      });
+
+    const formData = new FormData();
+    formData.append("image", image[0]);
+
+    try {
+      const imgUpload = await axios.post(
+        `https://api.imgbb.com/1/upload?key=${
+          import.meta.env.VITE_IMGBB_API_KEY
+        }`,
+        formData
+      );
+
+      const imageURL = imgUpload.data?.data?.display_url;
+      const userData = { name, email, image: imageURL, password };
+
+      // Create account
+      const result = await signUpUser(email, password);
+      if (result?.user) {
+        await updateUser({ displayName: name, photoURL: imageURL });
+
+        // Save user in database
+        const res = await fetch(
+          "https://byte-forum-server.vercel.app/user-data",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(userData),
+          }
+        );
+
+        const dbRes = await res.json();
+        if (dbRes.insertedId) {
+          Swal.fire("Account Created!", "Welcome to Byte Forum!", "success");
+        }
+
+        setUser({ ...user, displayName: name, photoURL: imageURL });
+        reset();
+        navigate("/");
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
   };
+
   return (
     <div className="hero min-h-screen bg-gradient-to-br from-blue-50 to-yellow-200">
       <div className="hero-content flex-col lg:flex-row-reverse">
         <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
           <div className="card-body">
-            <div className="text-center lg:text-left">
-              <h1 className="text-5xl font-bold">Sign Up now!</h1>
-            </div>
-            <form onSubmit={handleSignUp} className="fieldset">
+            <h1 className="text-4xl font-bold text-center mb-4">Sign Up</h1>
+            <form onSubmit={handleSubmit(handleSignUp)}>
+              {/* Name */}
               <label className="label">Name</label>
               <input
-                type="name"
-                name="name"
-                className="input"
-                placeholder="Enter Your Name"
-                required
+                type="text"
+                className="input input-bordered w-full"
+                {...register("name", { required: "Name is required" })}
               />
-              <label className="label">Email</label>
+              {errors.name && (
+                <p className="text-red-500 text-sm">{errors.name.message}</p>
+              )}
+
+              {/* Email */}
+              <label className="label mt-2">Email</label>
               <input
                 type="email"
-                name="email"
-                className="input"
-                placeholder="mail@site.com"
-                required
+                className="input input-bordered w-full"
+                {...register("email", { required: "Email is required" })}
               />
-              <label className="label">Photo Url</label>
+              {errors.email && (
+                <p className="text-red-500 text-sm">{errors.email.message}</p>
+              )}
+
+              {/* Image */}
+              <label className="label mt-2">Photo</label>
               <input
                 type="file"
-                className="file-input"
-                name="image"
-                placeholder="Enter Your Photo Url"
-                required
+                className="file-input file-input-bordered w-full"
+                {...register("image", { required: "Photo is required" })}
               />
-              <label className="label">Password</label>
+              {errors.image && (
+                <p className="text-red-500 text-sm">{errors.image.message}</p>
+              )}
+
+              {/* Password */}
+              <label className="label mt-2">Password</label>
               <input
                 type="password"
-                name="password"
-                className="input"
-                placeholder="Enter Your Password"
-                required
+                className="input input-bordered w-full"
+                {...register("password", {
+                  required: "Password is required",
+                  pattern: {
+                    value:
+                      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{6,}$/,
+                    message:
+                      "Password must be 6+ characters, include upper, lower, number, and special character.",
+                  },
+                })}
               />
-              <button className="relative inline-block px-4 py-2 font-medium group">
-                <span className="absolute inset-0 w-full h-full transition duration-200 ease-out transform translate-x-1 translate-y-1 bg-[#129ee7] group-hover:-translate-x-0 group-hover:-translate-y-0"></span>
-                <span className="absolute inset-0 w-full h-full bg-white border-2 border-[#129ee7] group-hover:bg-[#129ee7]"></span>
-                <span className="relative text-black group-hover:text-white">
-                  Sign Up
-                </span>
-              </button>
-              <p>
-                Already Have An Account? <Link to="/auth/sign-in">Login</Link>
+              {errors.password && (
+                <p className="text-red-500 text-sm">
+                  {errors.password.message}
+                </p>
+              )}
+
+              {/* Submit Button */}
+              <button className="btn btn-primary w-full mt-4">Sign Up</button>
+
+              {/* Login Link */}
+              <p className="text-sm text-center mt-3">
+                Already have an account?{" "}
+                <Link
+                  to="/auth/sign-in"
+                  className="text-blue-600 font-semibold"
+                >
+                  Login
+                </Link>
               </p>
             </form>
           </div>
