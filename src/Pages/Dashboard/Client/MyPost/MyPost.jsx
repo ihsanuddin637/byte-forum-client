@@ -43,6 +43,7 @@ const MyPost = () => {
         setPageCount(0);
       });
   }, [axios, user?.email]);
+  
   useEffect(() => {
     // if (user?.email) {
     axiosSecure

@@ -3,11 +3,11 @@ import { Link, NavLink, useNavigate } from "react-router";
 import { toast, ToastContainer } from "react-toastify";
 import { FcSportsMode } from "react-icons/fc";
 import useAuth from "../../../Hooks/useAuth";
-import useRole from "../../../Hooks/useRole";
 import Loading from "../../Loading/Loading";
 import { IoHome, IoNotificationsSharp } from "react-icons/io5";
-import { MdWorkspacePremium } from "react-icons/md";
+import { MdForum, MdWorkspacePremium } from "react-icons/md";
 import axios from "axios";
+import useRole from "../../../Hooks/useRole";
 
 const NavBar = () => {
   const { user, logOut } = useAuth();
@@ -86,7 +86,7 @@ const NavBar = () => {
   );
 
   return (
-    <div className="navbar bg-blue-50 shadow-sm px-0 lg:px-12">
+    <div className="navbar bg-lime-100 shadow-sm px-0 lg:px-12">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -112,11 +112,12 @@ const NavBar = () => {
             {links}
           </ul>
         </div>
-        <div className="flex items-center">
-          <a className="text-base lg:text-3xl text-[#129ee7] font-medium lg:font-extrabold">
-            Byte Forum
-          </a>
-        </div>
+        <div className="w-full hidden md:flex mx-auto">
+                      <Link to='/' className="flex items-center">
+                      <p><MdForum className="w-10 h-10" /></p>
+                      <h2 className="font-bold text-2xl">Byte Forum</h2>
+                      </Link>
+                    </div>
       </div>
       <div className="navbar-center hidden lg:flex relative">
         <ul className="menu menu-horizontal px-1 gap-10 text-3xl">{links}</ul>

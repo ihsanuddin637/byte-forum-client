@@ -1,24 +1,40 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import HomeRightCard from "../HomeRightCard/HomeRightCard";
-import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 const HomepageRight = () => {
-  const [announcements, setAnnouncements] = useState([]);
-  const axiosSecure = useAxiosSecure();
-  useEffect(() => {
-    // if (user?.email) {
-    axiosSecure
-      .get("announcement-data")
-      .then((response) => {
-        setAnnouncements(response.data || []);
-        console.log(response);
-      })
-      .catch((error) => {
-        console.error("Error fetching event data:", error);
-        setAnnouncements([]);
-      });
-    // }
-  }, [axiosSecure]);
+  const {
+    data: announcements = [],
+    isLoading,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["allAnnouncements"],
+    queryFn: async () => {
+      const res = await axios.get("https://byte-forum-server.vercel.app/announcement-data");
+      return res.data; // 🟢 Correct way to extract data
+    },
+  });
+
+  console.log(announcements);
+
+  if (isLoading) {
+    return (
+      <div className="p-4 text-center text-gray-500">
+        Loading Announcement...
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="p-4 text-center text-red-500">
+        Failed to load Announcement: {error.message}
+      </div>
+    );
+  }
+
   return (
     <div className="sticky top-0 grid gap-y-5">
       {announcements.map((announcement) => (

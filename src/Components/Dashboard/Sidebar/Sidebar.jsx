@@ -7,9 +7,9 @@ import { BsGraphUp } from "react-icons/bs";
 
 // import AdminMenu from './Menu/AdminMenu'
 import { Link, Navigate, NavLink } from "react-router";
-import logo from "../../../assets/freepik__background__29924-Photoroom-removebg-preview.png";
 import { FaUser } from "react-icons/fa";
 import {
+  MdForum,
   MdManageAccounts,
   MdOutlineDocumentScanner,
   MdOutlinePostAdd,
@@ -46,15 +46,10 @@ const Sidebar = () => {
       <div className="bg-gray-100 text-gray-800 flex justify-between md:hidden">
         <div>
           <div className="block cursor-pointer p-4 font-bold">
-            <Link to="/">
-              <img
-                // className='hidden md:block'
-                src={logo}
-                alt="logo"
-                width="50"
-                height="50"
-              />
-            </Link>
+           <Link to='/' className="flex items-center">
+              <p><MdForum className="w-10 h-10" /></p>
+              <h2 className="font-bold text-2xl">Byte Forum</h2>
+              </Link>
           </div>
         </div>
 
@@ -75,15 +70,9 @@ const Sidebar = () => {
         <div>
           <div>
             <div className="w-full hidden md:flex px-4 py-2 shadow-lg rounded-lg justify-center items-center bg-lime-100 mx-auto">
-              <Link to="/" className="flex items-center">
-                <img
-                  // className='hidden md:block'
-                  src={logo}
-                  alt="logo"
-                  width="50"
-                  height="50"
-                />
-                <h2 className="font-bold text-2xl">Byte Forum</h2>
+              <Link to='/' className="flex items-center">
+              <p><MdForum className="w-10 h-10" /></p>
+              <h2 className="font-bold text-2xl">Byte Forum</h2>
               </Link>
             </div>
           </div>

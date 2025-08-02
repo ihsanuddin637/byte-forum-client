@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import AllPost from "../../AllPost/AllPost";
 import axios from "axios";
 
-const HomepageCenter = ({ tags, searchAttempted, search }) => {
+const HomepageCenter = ({ tags, searchAttempted, search, sortType }) => {
   const [allPosts, setAllPosts] = useState([]);
   const [pageCount, setPageCount] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
@@ -11,22 +11,62 @@ const HomepageCenter = ({ tags, searchAttempted, search }) => {
   const numberOfPages = Math.ceil(pageCount / itemsPerPage);
   const pages = [...Array(numberOfPages).keys()];
 
+  const [commentCounts, setCommentCounts] = useState({});
+
+  useEffect(() => {
+    const fetchCommentCounts = async () => {
+      try {
+        const postIds = allPosts.map((post) => post._id);
+        const res = await axios.post(
+          "https://byte-forum-server.vercel.app/individual-comment-counts",
+          { postIds }
+        );
+
+        const counts = {};
+        res.data.forEach((item) => {
+          counts[item.postId] = item.commentCount;
+        });
+        const post = [...allPosts];
+        for (let id in counts) {
+          const singlePostCount = post.find((p) => p._id === id);
+          singlePostCount.commentCount = counts[id];
+        }
+        setCommentCounts(counts);
+        setAllPosts(post);
+      } catch (error) {
+        console.error("Error fetching comment counts:", error);
+      }
+    };
+
+    if (allPosts.length) {
+      fetchCommentCounts();
+    }
+  }, [allPosts]);
+
   // 🔁 Load paginated posts
   useEffect(() => {
     if (tags.length > 0 || searchAttempted) return;
 
-    axios
-      .get(
-        `https://byte-forum-server.vercel.app/pagination?page=${currentPage}&limit=${itemsPerPage}`
-      )
-      .then((response) => {
+    const fetchData = async () => {
+      try {
+        let url = "";
+
+        if (sortType === "popularity") {
+          url = "https://byte-forum-server.vercel.app/post-data/popularity"; // 🟡 Added
+        } else {
+          url = `https://byte-forum-server.vercel.app/pagination?page=${currentPage}&limit=${itemsPerPage}`;
+        }
+
+        const response = await axios.get(url);
         setAllPosts(response.data || []);
-      })
-      .catch((error) => {
+      } catch (error) {
         console.error("Error fetching post data:", error);
         setAllPosts([]);
-      });
-  }, [currentPage, itemsPerPage, tags, searchAttempted]);
+      }
+    };
+
+    fetchData();
+  }, [currentPage, itemsPerPage, tags, searchAttempted, sortType]); // 🟡 Added `sortType`
 
   // 🔢 Get total post count
   useEffect(() => {
@@ -70,17 +110,22 @@ const HomepageCenter = ({ tags, searchAttempted, search }) => {
 
   return (
     <div className="grid gap-y-5">
+      {/* 🔍 Search result message */}
       {searchAttempted && tags.length === 0 ? (
         <p className="text-center text-gray-500 mt-4">
           No results found for "<span className="font-semibold">{search}</span>"
         </p>
       ) : (
         allPosts.map((allPost) => (
-          <AllPost key={allPost._id} allPost={allPost} />
+          <AllPost
+            key={allPost._id}
+            commentCounts={commentCounts}
+            allPost={allPost}
+          />
         ))
       )}
 
-      {/* Pagination */}
+      {/* Pagination & Filter Controls */}
       <div className="text-center space-x-1 mt-4">
         <button
           onClick={handlePrev}
