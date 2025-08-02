@@ -41,12 +41,12 @@ const HomepageCenter = ({ tags, searchAttempted, search, sortType }) => {
     if (allPosts.length) {
       fetchCommentCounts();
     }
-  }, [allPosts]);
+  }, []);
 
   // 🔁 Load paginated posts
   useEffect(() => {
     if (tags.length > 0 || searchAttempted) return;
-
+    console.log('sorting useEffect')
     const fetchData = async () => {
       try {
         let url = "";

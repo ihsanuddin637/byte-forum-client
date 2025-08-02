@@ -27,12 +27,12 @@ const Homepage = () => {
       setTags([]);
     }
   };
+  console.log(tags);
 
-const handleSortChange = (e) => {
-  setSortType(e.target.value);
-  // setCurrentPage(0); // ✅ Reset to first page when sort type changes
-};
-
+  const handleSortChange = (e) => {
+    setSortType(e.target.value);
+    // setCurrentPage(0); // ✅ Reset to first page when sort type changes
+  };
 
   return (
     <div>

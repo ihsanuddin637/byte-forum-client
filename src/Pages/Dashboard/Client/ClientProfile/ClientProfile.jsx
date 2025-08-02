@@ -7,6 +7,7 @@ import TagManagement from "../../../TagManagement/TagManagement";
 import useAuth from "../../../../Hooks/useAuth";
 import ClientProfilePost from "../../../ClientProfilePost/ClientProfilePost";
 import useAxiosSecure from "../../../../Hooks/useAxiosSecure";
+import { Link } from "react-router";
 // import ClientProfilePost from "../../../ClientProfilePost/ClientProfilePost";
 
 const ClientProfile = () => {
@@ -72,12 +73,26 @@ const ClientProfile = () => {
         </div>
       </div>
       <div className="space-y-5">
-        {myPosts.map((myPost) => (
-          <ClientProfilePost
-            key={myPost._id}
-            myPost={myPost}
-          ></ClientProfilePost>
-        ))}
+        {myPosts.length === 0 ? (
+          <div className="max-w-xl mx-auto bg-white shadow-md rounded-lg p-8 text-center">
+            <h2 className="text-red-500 text-2xl font-semibold mb-4">
+              No Post Found. To Create Post..
+            </h2>
+            <Link
+              to="/dashboard/add-post"
+              className="inline-block px-6 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-md transition"
+            >
+              Click Here
+            </Link>
+          </div>
+        ) : (
+          myPosts.map((myPost) => (
+            <ClientProfilePost
+              key={myPost._id}
+              myPost={myPost}
+            ></ClientProfilePost>
+          ))
+        )}
       </div>
     </div>
   );
