@@ -14,7 +14,7 @@ const HomePageLeftCard = ({ allUser, index }) => {
         </span>
         <div>
           <p className="font-semibold">{name}</p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 font-medium">
             {posts} posts | {points} pts
           </p>
         </div>
