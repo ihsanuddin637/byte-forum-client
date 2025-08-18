@@ -8,6 +8,7 @@ import { IoHome, IoNotificationsSharp } from "react-icons/io5";
 import { MdForum, MdWorkspacePremium } from "react-icons/md";
 import axios from "axios";
 import useRole from "../../../Hooks/useRole";
+import Notification from "../../Notification/Notification";
 
 const NavBar = () => {
   const { user, logOut } = useAuth();
@@ -70,17 +71,7 @@ const NavBar = () => {
             </p>
           </small>
         </span>
-        <ul
-          tabIndex={0}
-          className="dropdown-content menu bg-base-100 rounded-box z-1 mr-40 w-96 p-2 shadow-sm"
-        >
-          <li>
-            <a>Item 1</a>
-          </li>
-          <li>
-            <a>Item 2</a>
-          </li>
-        </ul>
+        <Notification></Notification>
       </NavLink>
     </>
   );
