@@ -1,4 +1,4 @@
-# Byte Forum 🧠💬
+# npm 🧠💬
 
 > A modern developer-focused discussion platform built with the MERN stack.
 
@@ -15,6 +15,7 @@
 ## 🛠️ Tech Stack
 
 ### Frontend (React + Vite)
+
 - ⚛️ React 19
 - ⚡ Vite for lightning-fast development
 - 🔐 Firebase Authentication
@@ -28,6 +29,7 @@
 - 💳 Stripe Payment Integration
 
 ### Backend (Express + MongoDB)
+
 - 🧩 Express.js REST API
 - 🌍 MongoDB with Aggregation for sorting (popularity, time)
 - 🔒 Firebase Admin SDK for JWT verification
@@ -39,31 +41,38 @@
 ## ✨ Features
 
 - 🔐 **Firebase Authentication**
+
   - Login / Signup with Google
   - Protected routes with role-based access control
 
 - 📝 **Post System**
+
   - Create, edit, and delete posts using **React Hook Form**
   - Select tags from predefined options
   - Post limit based on membership tier (Bronze, Gold)
 
 - 👍👎 **Voting**
+
   - Upvote/Downvote with real-time count
   - Posts sorted by popularity using MongoDB aggregation
 
 - 💬 **Comments**
+
   - Add comments on individual posts
   - Sorted by time
 
 - 🧠 **Tag-based Search**
+
   - Server-side filtering based on tags
   - Instant UI feedback when no results are found
 
 - 📊 **Dashboard**
+
   - Users can view and manage their posts
   - Admins can manage users, reported content, and posts
 
 - ⚙️ **Admin Panel**
+
   - Role-based access: Admin, Member
   - Promote/Demote members, delete posts
 

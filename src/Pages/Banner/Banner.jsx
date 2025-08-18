@@ -7,14 +7,17 @@ const Banner = ({
   setSearch,
   handleSearch,
   sortType,
-  handleSortChange
+  handleSortChange,
 }) => {
-  // const handleClearSearch = () => {
-  //   setSearch('')
-  // }
+  const handleClearSearch = () => {
+    setSearch("");
+  };
   return (
     <div className="py-4">
-      <form onSubmit={handleSearch} className="flex flex-wrap justify-center gap-2">
+      <form
+        onSubmit={handleSearch}
+        className="flex flex-wrap justify-center gap-2"
+      >
         <div className="relative flex items-center">
           <input
             name="search"
@@ -24,10 +27,17 @@ const Banner = ({
             type="text"
             placeholder="Search by tag..."
           />
-          {/* <button onClick={handleClearSearch} className="absolute right-24 bg-transparent cursor-pointer"><IoClose /></button> */}
+          {search && (
+            <button
+              onClick={handleClearSearch}
+              className="absolute right-24 bg-transparent cursor-pointer"
+            >
+              <IoClose />
+            </button>
+          )}
           <button className="btn btn-primary">Search</button>
         </div>
-             {/* 🟡 Sort Dropdown */}
+        {/* 🟡 Sort Dropdown */}
         <select
           className="ml-2 border px-2 py-1 rounded"
           value={sortType}

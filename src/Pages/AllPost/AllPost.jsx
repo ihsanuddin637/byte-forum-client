@@ -6,6 +6,7 @@ import { PiShareFatThin } from "react-icons/pi";
 const AllPost = ({ allPost }) => {
   const { name, photo, time, title, _id, upVote, downVote, commentCount } =
     allPost;
+  console.log(commentCount);
 
   return (
     <Link to={`/post-details/${_id}`}>

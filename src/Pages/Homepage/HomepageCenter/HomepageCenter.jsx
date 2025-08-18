@@ -12,6 +12,7 @@ const HomepageCenter = ({ tags, searchAttempted, search, sortType }) => {
   const pages = [...Array(numberOfPages).keys()];
 
   const [commentCounts, setCommentCounts] = useState({});
+  console.log(commentCounts);
 
   useEffect(() => {
     const fetchCommentCounts = async () => {
@@ -46,7 +47,7 @@ const HomepageCenter = ({ tags, searchAttempted, search, sortType }) => {
   // 🔁 Load paginated posts
   useEffect(() => {
     if (tags.length > 0 || searchAttempted) return;
-    console.log('sorting useEffect')
+    console.log("sorting useEffect");
     const fetchData = async () => {
       try {
         let url = "";

@@ -12,6 +12,7 @@ const Homepage = () => {
   const [sortType, setSortType] = useState(""); // 🟡 Added
   const [sortOption, setSortOption] = useState("");
   const [posts, setPosts] = useState([]);
+  const [clear, setClear] = useState(false);
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -25,6 +26,7 @@ const Homepage = () => {
     } catch (error) {
       console.error("Error fetching search results:", error);
       setTags([]);
+      setClear(true);
     }
   };
   console.log(tags);
@@ -48,9 +50,11 @@ const Homepage = () => {
         setPosts={setPosts}
         sortType={sortType}
         handleSortChange={handleSortChange}
+        clear={clear}
+        setClear={setClear}
       />
       <div className="grid grid-cols-12 gap-5">
-        <div className="col-span-3 hidden lg:flex">
+        <div className="col-span-3 hidden lg:flex sticky top-0">
           <HomepageLeft />
         </div>
         <div className="col-span-12 lg:col-span-6">
@@ -64,7 +68,7 @@ const Homepage = () => {
             sortType={sortType}
           />
         </div>
-        <div className="col-span-3 hidden lg:flex">
+        <div className="col-span-3 hidden lg:flex sticky top-0">
           <HomepageRight />
         </div>
       </div>
