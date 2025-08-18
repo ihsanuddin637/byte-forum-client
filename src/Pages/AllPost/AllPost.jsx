@@ -21,7 +21,7 @@ const AllPost = ({ allPost }) => {
               </p>
             </div>
           </div>
-          <p>{title}</p>
+          <p className="text-lg">{title}</p>
           <div className="flex items-center justify-around text-xl">
             <div className="flex items-center gap-2">
               <p className="flex items-center gap-1">
