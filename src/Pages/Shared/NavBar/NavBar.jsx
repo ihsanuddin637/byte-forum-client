@@ -70,9 +70,9 @@ const NavBar = () => {
             </p>
           </small>
         </span>
-        {/* <ul
+        <ul
           tabIndex={0}
-          className="dropdown-content menu bg-base-100 rounded-box z-1 w-96 p-2 shadow-sm"
+          className="dropdown-content menu bg-base-100 rounded-box z-1 mr-40 w-96 p-2 shadow-sm"
         >
           <li>
             <a>Item 1</a>
@@ -80,7 +80,7 @@ const NavBar = () => {
           <li>
             <a>Item 2</a>
           </li>
-        </ul> */}
+        </ul>
       </NavLink>
     </>
   );
